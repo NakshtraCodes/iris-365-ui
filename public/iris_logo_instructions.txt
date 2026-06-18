@@ -1,0 +1,10 @@
+# IRIS 365 Logo Asset Directory
+
+Place your custom logo image files in this folder to automatically override the fallback SVG in the application.
+
+## Instructions:
+1. Save your logo image as **`iris_logo.png`** (or `iris_logo.jpg`, `iris_logo.svg`).
+2. Drop/Upload the file directly into this `/public/` folder in the AI Studio file explorer.
+3. The application's main header navbar will instantly detect it and display your original high-resolution logo image.
+
+If no file is uploaded yet, the application gracefully displays a highly polished, responsive vector SVG matching your brand identity.

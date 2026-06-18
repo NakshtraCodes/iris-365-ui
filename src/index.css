@@ -1,0 +1,1175 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@600;700;900&family=Space+Grotesk:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background-color: #050010;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  margin: 0;
+}
+
+/* Custom Retinal scan-line tracker */
+@keyframes scanningLine {
+  0% {
+    top: 5%;
+  }
+  50% {
+    top: 95%;
+  }
+  100% {
+    top: 5%;
+  }
+}
+
+.animate-scan-line {
+  animation: scanningLine 2s infinite linear;
+}
+
+/* Custom Fade in panel transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.45s ease-out forwards;
+}
+
+/* Custom Dark sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(138, 43, 226, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(138, 43, 226, 0.6);
+}
+
+/* LIGHT MODE DESIGN SYSTEM OVERRIDES */
+:root.theme-light, body.theme-light {
+  background: radial-gradient(circle at 85% 15%, rgba(138, 43, 226, 0.06) 0%, transparent 45%),
+              radial-gradient(circle at 15% 80%, rgba(255, 90, 54, 0.05) 0%, transparent 45%),
+              #f8fafc;
+  color: #0f172a;
+}
+
+/* Base Body light override & custom escaped class mappings */
+.theme-light .theme-light\:text-emerald-600 { color: #16a34a !important; }
+.theme-light .theme-light\:text-indigo-600 { color: #4f46e5 !important; }
+.theme-light .theme-light\:text-rose-600 { color: #e11d48 !important; }
+.theme-light .theme-light\:text-amber-600 { color: #d97706 !important; }
+.theme-light .theme-light\:text-purple-600 { color: #9333ea !important; }
+
+.theme-light body {
+  background: radial-gradient(circle at 85% 15%, rgba(138, 43, 226, 0.06) 0%, transparent 45%),
+              radial-gradient(circle at 15% 80%, rgba(255, 90, 54, 0.05) 0%, transparent 45%),
+              #f8fafc;
+  color: #0f172a;
+}
+
+/* Background canvas adjustments in light mode context */
+.theme-light canvas {
+  opacity: 0.95 !important;
+  mix-blend-mode: multiply;
+  filter: saturate(1.4) contrast(1.05);
+}
+
+/* Navbar container override */
+.theme-light #navbar {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-bottom-color: rgba(138, 43, 226, 0.12) !important;
+  box-shadow: 0 4px 20px -2px rgba(138, 43, 226, 0.05);
+}
+
+/* Active Module panel container */
+.theme-light .bg-black\/60 {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(138, 43, 226, 0.15) !important;
+  box-shadow: 0 10px 40px -10px rgba(138, 43, 226, 0.06);
+}
+
+/* Cards & lists within active modules */
+.theme-light .bg-white\/5 {
+  background-color: rgba(241, 245, 249, 0.7) !important;
+  border-color: rgba(138, 43, 226, 0.12) !important;
+}
+
+.theme-light .bg-white\/10 {
+  background-color: rgba(226, 232, 240, 0.8) !important;
+  border-color: rgba(138, 43, 226, 0.15) !important;
+}
+
+.theme-light .border-white\/10 {
+  border-color: rgba(138, 43, 226, 0.15) !important;
+}
+.theme-light .border-white\/5 {
+  border-color: rgba(138, 43, 226, 0.08) !important;
+}
+.theme-light .border-white\/15 {
+  border-color: rgba(138, 43, 226, 0.2) !important;
+}
+.theme-light .border-purple-500\/20 {
+  border-color: rgba(138, 43, 226, 0.2) !important;
+}
+
+/* Grid Cards elements on grid page */
+.theme-light .hover\:border-purple-500\/50:hover {
+  border-color: rgba(138, 43, 226, 0.5) !important;
+}
+.theme-light .bg-purple-950\/30 {
+  background-color: rgba(138, 43, 226, 0.08) !important;
+}
+
+/* Text Element light values */
+.theme-light .text-white {
+  color: #0f172a !important;
+}
+.theme-light .text-gray-100 {
+  color: #0f172a !important;
+}
+.theme-light .text-gray-200 {
+  color: #1e293b !important;
+}
+.theme-light .text-gray-300 {
+  color: #334155 !important;
+}
+.theme-light .text-gray-400 {
+  color: #475569 !important;
+}
+.theme-light .text-gray-500 {
+  color: #64748b !important;
+}
+.theme-light .text-purple-300 {
+  color: #6d28d9 !important;
+}
+.theme-light .text-purple-400 {
+  color: #7c3aed !important;
+}
+
+/* Interactive form items */
+.theme-light input,
+.theme-light select,
+.theme-light textarea {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(138, 43, 226, 0.2) !important;
+}
+.theme-light input::placeholder,
+.theme-light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.theme-light option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* Custom Scrollbars in light mode */
+.theme-light ::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.8);
+}
+.theme-light ::-webkit-scrollbar-thumb {
+  background: rgba(138, 43, 226, 0.2);
+}
+.theme-light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(138, 43, 226, 0.4);
+}
+
+/* Chat bubble styling for Light Mode */
+.theme-light .bg-purple-650 {
+  background-color: #7c3aed !important;
+}
+.theme-light .bg-purple-900\/40 {
+  background-color: rgba(138, 43, 226, 0.08) !important;
+}
+
+/* Chat input elements wrapper */
+.theme-light .border-white\/20 {
+  border-color: rgba(138, 43, 226, 0.15) !important;
+}
+
+/* Specific button styles */
+.theme-light #navbar-logout-btn {
+  border-color: rgba(239, 68, 68, 0.2) !important;
+  color: #dc2626 !important;
+}
+.theme-light #navbar-logout-btn:hover {
+  background-color: rgba(239, 68, 68, 0.08) !important;
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Quick access grids background wrapper */
+.theme-light .bg-black\/40 {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(138, 43, 226, 0.15) !important;
+}
+
+/* Inner borders/panels for tabular views */
+.theme-light .divide-white\/10 > * {
+  border-color: rgba(138, 43, 226, 0.1) !important;
+}
+.theme-light .divide-white\/5 > * {
+  border-color: rgba(138, 43, 226, 0.06) !important;
+}
+
+/* Login panel custom glass adjustment */
+.theme-light #loginScreen {
+  background-color: #f1f5f9;
+}
+.theme-light #loginScreen > div {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(138, 43, 226, 0.18) !important;
+  box-shadow: 0 20px 60px -10px rgba(138, 43, 226, 0.12) !important;
+}
+.theme-light #loginScreen h1,
+.theme-light #loginScreen h2,
+.theme-light #loginScreen h3,
+.theme-light #loginScreen p,
+.theme-light #loginScreen label {
+  color: #0f172a !important;
+}
+.theme-light #loginScreen input {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(138, 43, 226, 0.25) !important;
+}
+.theme-light #loginScreen input::placeholder {
+  color: #94a3b8 !important;
+}
+.theme-light #loginScreen select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(138, 43, 226, 0.25) !important;
+}
+
+/* HIGH-FIDELITY SYSTEM-WIDE LIGHT THEME OVERRIDES & CONTRAST OPTIMIZATIONS */
+
+/* 1. Low Opacity White Texts -> Clear, readable Slate Grays */
+.theme-light .text-white\/10 {
+  color: rgba(15, 23, 42, 0.25) !important;
+}
+.theme-light .text-white\/20 {
+  color: rgba(15, 23, 42, 0.4) !important;
+}
+.theme-light .text-white\/30 {
+  color: rgba(15, 23, 42, 0.55) !important;
+}
+.theme-light .text-white\/40 {
+  color: rgba(15, 23, 42, 0.65) !important;
+}
+.theme-light .text-white\/50 {
+  color: rgba(15, 23, 42, 0.75) !important;
+}
+.theme-light .text-white\/60 {
+  color: rgba(15, 23, 42, 0.8) !important;
+}
+.theme-light .text-white\/70 {
+  color: rgba(15, 23, 42, 0.85) !important;
+}
+.theme-light .text-white\/80 {
+  color: rgba(15, 23, 42, 0.9) !important;
+}
+.theme-light .text-white\/90 {
+  color: rgba(15, 23, 42, 0.95) !important;
+}
+
+/* 2. Map Neon & Bright status colors to Deep Contrast, professional tones */
+.theme-light .text-purple-100 { color: #4c1d95 !important; }
+.theme-light .text-purple-200 { color: #5b21b6 !important; }
+.theme-light .text-cyan-200 { color: #0369a1 !important; }
+.theme-light .text-cyan-300 { color: #0e7490 !important; }
+.theme-light .text-cyan-400 { color: #0891b2 !important; }
+.theme-light .text-blue-200 { color: #1d4ed8 !important; }
+.theme-light .text-blue-300 { color: #1e40af !important; }
+.theme-light .text-blue-400 { color: #2563eb !important; }
+.theme-light .text-green-200 { color: #15803d !important; }
+.theme-light .text-green-300 { color: #166534 !important; }
+.theme-light .text-green-400 { color: #16a34a !important; }
+.theme-light .text-yellow-200 { color: #a16207 !important; }
+.theme-light .text-yellow-300 { color: #854d0e !important; }
+.theme-light .text-yellow-400 { color: #ca8a04 !important; }
+.theme-light .text-amber-200 { color: #78350f !important; }
+.theme-light .text-amber-300 { color: #b45309 !important; }
+.theme-light .text-amber-400 { color: #d97706 !important; }
+.theme-light .text-orange-200 { color: #c2410c !important; }
+.theme-light .text-orange-300 { color: #9a3412 !important; }
+.theme-light .text-orange-400 { color: #ea580c !important; }
+.theme-light .text-red-200 { color: #b91c1c !important; }
+.theme-light .text-red-300 { color: #991b1b !important; }
+.theme-light .text-red-400 { color: #dc2626 !important; }
+
+/* 3. Attribute CSS selectors for dynamic inline-styled colors (preserving access) */
+.theme-light [style*="EAB308" i] { color: #b45309 !important; } /* Dynamic yellow -> brown/bronze */
+.theme-light [style*="06B6D4" i] { color: #0891b2 !important; } /* Dynamic cyan -> deep turquoise */
+.theme-light [style*="10B981" i] { color: #15803d !important; } /* Dynamic green -> deep forest green */
+.theme-light [style*="FF8C00" i] { color: #c2410c !important; } /* Dynamic orange -> burnt orange */
+
+/* 4. Map nested hardcoded dark background containers to solid crisp light panels */
+.theme-light .bg-\[\#120D23\],
+.theme-light .bg-\[\#120D23\]\/30,
+.theme-light .bg-\[\#120D23\]\/50,
+.theme-light .bg-\[\#120D23\]\/80,
+.theme-light .bg-\[\#130E26\]\/60,
+.theme-light .bg-\[\#120F26\]\/60,
+.theme-light .bg-\[\#120B26\]\/90,
+.theme-light .bg-\[\#120C26\]\/80,
+.theme-light .bg-\[\#120B23\]\/70,
+.theme-light .bg-\[\#120B24\],
+.theme-light .bg-\[\#120B24\]\/75,
+.theme-light .bg-\[\#130E22\]\/80,
+.theme-light .bg-\[\#120B23\],
+.theme-light .bg-\[\#090317\],
+.theme-light .bg-\[\#110a24\],
+.theme-light .bg-\[\#080213\],
+.theme-light .bg-\[\#060210\]\/50,
+.theme-light .bg-\[\#140D26\]\/60,
+.theme-light .bg-\[\#120A24\],
+.theme-light .bg-white\/5,
+.theme-light .bg-white\/10 {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-color: rgba(138, 43, 226, 0.15) !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+.theme-light .bg-\[\#8A2BE2\] {
+  background-color: #7c3aed !important;
+  color: #ffffff !important;
+}
+
+/* Sidebar navigation fixes for CampusCore */
+.theme-light #student-portal-container {
+  background-color: #ffffff !important;
+  border-color: rgba(138, 43, 226, 0.15) !important;
+  color: #0f172a !important;
+}
+
+.theme-light aside {
+  background-color: #f8fafc !important;
+  border-right-color: rgba(138, 43, 226, 0.12) !important;
+}
+
+.theme-light aside div {
+  border-color: rgba(138, 43, 226, 0.1) !important;
+}
+
+.theme-light aside button {
+  color: #475569 !important;
+}
+
+.theme-light aside button:hover {
+  background-color: rgba(138, 43, 226, 0.08) !important;
+  color: #7c3aed !important;
+}
+
+.theme-light aside button.bg-purple-950\/50 {
+  background-color: rgba(138, 43, 226, 0.1) !important;
+  color: #7c3aed !important;
+  border-left-color: #7c3aed !important;
+}
+
+.theme-light aside .text-purple-400 {
+  color: #5b21b6 !important;
+}
+
+.theme-light main {
+  background-color: #f1f5f9 !important;
+}
+
+.theme-light header {
+  background-color: #ffffff !important;
+  border-bottom-color: rgba(138, 43, 226, 0.12) !important;
+}
+
+.theme-light input {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(138, 43, 226, 0.2) !important;
+}
+
+.theme-light input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.theme-light .text-\[\#A855F7\] {
+  color: #7c3aed !important;
+}
+
+.theme-light .text-\[\#C084FC\] {
+  color: #7c3aed !important;
+}
+
+/* Custom badge mappings and elements */
+.theme-light .bg-black\/40 {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.theme-light .bg-\[\#05010B\],
+.theme-light .bg-\[\#05010B\]\/50,
+.theme-light .bg-\[\#05010B\]\/30 {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: rgba(138, 43, 226, 0.12) !important;
+}
+
+/* 5. Custom panel card styling (FitZone, Library, Hostel) in light mode */
+.theme-light .bg-\[\#210207\] {
+  background-color: #fef2f2 !important;
+  color: #991b1b !important;
+  border-color: rgba(239, 68, 68, 0.15) !important;
+}
+
+.theme-light .bg-\[\#031E12\] {
+  background-color: #f0fdf4 !important;
+  color: #166534 !important;
+  border-color: rgba(34, 197, 94, 0.15) !important;
+}
+
+.theme-light .bg-\[\#1A0A35\] {
+  background-color: #faf5ff !important;
+  color: #5b21b6 !important;
+  border-color: rgba(168, 85, 247, 0.15) !important;
+}
+
+.theme-light .bg-\[\#0D0020\]\/40 {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(138, 43, 226, 0.2) !important;
+}
+
+/* 6. Status and badge colored background tags */
+.theme-light .bg-purple-950\/40 { background-color: rgba(138, 43, 226, 0.08) !important; }
+.theme-light .bg-purple-900\/30 { background-color: rgba(138, 43, 226, 0.06) !important; }
+.theme-light .bg-cyan-950\/40 { background-color: rgba(8, 145, 178, 0.08) !important; }
+.theme-light .bg-green-500\/10 { background-color: rgba(22, 163, 74, 0.08) !important; }
+.theme-light .bg-yellow-500\/10 { background-color: rgba(202, 138, 4, 0.08) !important; }
+.theme-light .bg-red-500\/10 { background-color: rgba(220, 38, 38, 0.08) !important; }
+.theme-light .bg-orange-500\/10 { background-color: rgba(234, 88, 12, 0.08) !important; }
+.theme-light .bg-orange-500\/15 { background-color: rgba(234, 88, 12, 0.12) !important; }
+.theme-light .bg-blue-950 { background-color: rgba(37, 99, 235, 0.08) !important; }
+.theme-light .bg-red-950 { background-color: rgba(220, 38, 38, 0.08) !important; }
+.theme-light .bg-cyan-950 { background-color: rgba(8, 145, 178, 0.08) !important; }
+.theme-light .bg-purple-950 { background-color: rgba(138, 43, 226, 0.08) !important; }
+.theme-light .bg-amber-950 { background-color: rgba(217, 119, 6, 0.08) !important; }
+.theme-light .bg-green-950 { background-color: rgba(22, 163, 74, 0.08) !important; }
+
+/* 7. Fine adjustments for borders in light mode */
+.theme-light .border-purple-500\/20,
+.theme-light .border-purple-500\/30,
+.theme-light .border-purple-500\/10 {
+  border-color: rgba(138, 43, 226, 0.15) !important;
+}
+.theme-light .border-cyan-500\/20,
+.theme-light .border-cyan-500\/35 {
+  border-color: rgba(8, 145, 178, 0.15) !important;
+}
+.theme-light .border-green-500\/20,
+.theme-light .border-green-500\/30 {
+  border-color: rgba(22, 163, 74, 0.15) !important;
+}
+.theme-light .border-yellow-500\/20 {
+  border-color: rgba(202, 138, 4, 0.15) !important;
+}
+.theme-light .border-red-500\/20,
+.theme-light .border-red-500\/25,
+.theme-light .border-red-500\/30 {
+  border-color: rgba(220, 38, 38, 0.15) !important;
+}
+.theme-light .border-blue-500\/20 {
+  border-color: rgba(37, 99, 235, 0.15) !important;
+}
+.theme-light .border-orange-500\/10,
+.theme-light .border-orange-500\/20 {
+  border-color: rgba(234, 88, 12, 0.15) !important;
+}
+
+/* 8. Extra component details fixes */
+.theme-light .divide-white\/5 > * {
+  border-color: rgba(138, 43, 226, 0.08) !important;
+}
+.theme-light .border-white\/5 {
+  border-color: rgba(138, 43, 226, 0.08) !important;
+}
+.theme-light .text-right.text-white\/20:hover {
+  color: #0f172a !important;
+}
+
+/* 9. Specialized Student Portal & Academic Views Contrast and Text Visibility overrides */
+.theme-light .bg-gradient-to-r.from-\[\#210D49\] {
+  background-image: none !important;
+  background-color: #faf5ff !important;
+  border-width: 1px !important;
+  border-color: rgba(138, 43, 226, 0.25) !important;
+  box-shadow: 0 4px 6px -1px rgba(124, 58, 237, 0.03), 0 2px 4px -2px rgba(124, 58, 237, 0.03) !important;
+}
+
+.theme-light .bg-gradient-to-r.from-\[\#210D49\] .text-white {
+  color: #1e1b4b !important;
+}
+
+.theme-light .bg-gradient-to-r.from-\[\#210D49\] .text-gray-300 {
+  color: #334155 !important;
+}
+
+.theme-light .bg-gradient-to-r.from-\[\#210D49\] .text-gray-400 {
+  color: #475569 !important;
+}
+
+.theme-light .bg-gradient-to-r.from-\[\#210D49\] .text-gray-500 {
+  color: #64748b !important;
+}
+
+.theme-light .bg-gradient-to-r.from-\[\#210D49\] .text-\[\#C084FC\],
+.theme-light .bg-gradient-to-r.from-\[\#210D49\] .text-purple-300 {
+  color: #7c3aed !important;
+}
+
+.theme-light .bg-gradient-to-r.from-\[\#210D49\] .border-purple-950\/70 {
+  border-color: rgba(138, 43, 226, 0.15) !important;
+}
+
+/* Profile main banner light theme */
+.theme-light .bg-gradient-to-r.from-\[\#5B14B7\] {
+  background-image: none !important;
+  background-color: #f5f3ff !important;
+  border: 1px solid rgba(138, 43, 226, 0.2) !important;
+  box-shadow: 0 4px 12px rgba(138, 43, 226, 0.04) !important;
+}
+
+.theme-light .bg-gradient-to-r.from-\[\#5B14B7\] .text-white {
+  color: #1e1b4b !important;
+}
+
+.theme-light .bg-gradient-to-r.from-\[\#5B14B7\] .text-\[\#D8B4FE\] {
+  color: #6d28d9 !important;
+}
+
+.theme-light .bg-gradient-to-r.from-\[\#5B14B7\] .bg-white\/10 {
+  background-color: rgba(138, 43, 226, 0.1) !important;
+  border-color: rgba(138, 43, 226, 0.2) !important;
+  color: #6d28d9 !important;
+}
+
+.theme-light .bg-gradient-to-r.from-\[\#5B14B7\] .bg-white\/10:hover {
+  background-color: rgba(138, 43, 226, 0.15) !important;
+}
+
+/* Base Student ID Card component in light mode */
+.theme-light .bg-gradient-to-br.from-\[\#120731\] {
+  background-image: none !important;
+  background-color: #ffffff !important;
+  border-color: rgba(138, 43, 226, 0.25) !important;
+  box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.05) !important;
+}
+
+.theme-light .bg-gradient-to-br.from-\[\#120731\] .text-white {
+  color: #0f172a !important;
+}
+
+.theme-light .bg-gradient-to-br.from-\[\#120731\] .text-\[\#D8B4FE\] {
+  color: #7c3aed !important;
+}
+
+.theme-light .bg-gradient-to-br.from-\[\#120731\] .text-purple-300 {
+  color: #6d28d9 !important;
+}
+
+.theme-light .bg-gradient-to-br.from-\[\#120731\] .text-gray-400 {
+  color: #475569 !important;
+}
+
+.theme-light .bg-gradient-to-br.from-\[\#120731\] .text-gray-500 {
+  color: #64748b !important;
+}
+
+.theme-light .bg-gradient-to-br.from-\[\#120731\] .bg-white\/5 {
+  background-color: rgba(138, 43, 226, 0.08) !important;
+  border-color: rgba(138, 43, 226, 0.2) !important;
+  color: #6d28d9 !important;
+}
+
+.theme-light .bg-gradient-to-br.from-\[\#120731\] .border-purple-950 {
+  border-color: rgba(138, 43, 226, 0.15) !important;
+}
+
+/* Card roots in Profile and rest of views */
+.theme-light .bg-\[\#130E26\]\/75,
+.theme-light .bg-\[\#130E26\]\/60,
+.theme-light .bg-\[\#120F26\]\/60,
+.theme-light .bg-\[\#120F26\]\/80,
+.theme-light .bg-\[\#130E22\]\/80,
+.theme-light .bg-\[\#120B24\],
+.theme-light .bg-\[\#120B24\]\/75,
+.theme-light .bg-\[\#120D23\]\/80,
+.theme-light .bg-\[\#120B26\]\/90,
+.theme-light .bg-\[\#120C26\]\/80,
+.theme-light .bg-\[\#140D26\]\/60,
+.theme-light .bg-purple-950\/30 {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-color: rgba(138, 43, 226, 0.15) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -2px rgba(0, 0, 0, 0.02) !important;
+}
+
+/* Ensure text inside these cards has perfect readability in light theme */
+.theme-light .bg-\[\#130E26\]\/75 .text-white,
+.theme-light .bg-\[\#130E26\]\/60 .text-white,
+.theme-light .bg-\[\#120F26\]\/60 .text-white,
+.theme-light .bg-\[\#120F26\]\/80 .text-white,
+.theme-light .bg-\[\#130E22\]\/80 .text-white,
+.theme-light .bg-\[\#120B24\] .text-white,
+.theme-light .bg-\[\#120B24\]\/75 .text-white,
+.theme-light .bg-\[\#120D23\]\/80 .text-white,
+.theme-light .bg-\[\#120B26\]\/90 .text-white,
+.theme-light .bg-\[\#140D26\]\/60 .text-white,
+.theme-light .bg-purple-950\/30 .text-white,
+.theme-light .bg-\[\#120826\] .text-white {
+  color: #0f172a !important;
+}
+
+.theme-light .bg-\[\#130E26\]\/75 .text-gray-300,
+.theme-light .bg-\[\#130E26\]\/60 .text-gray-300,
+.theme-light .bg-\[\#120F26\]\/60 .text-gray-300,
+.theme-light .bg-\[\#120F26\]\/80 .text-gray-300,
+.theme-light .bg-\[\#130E22\]\/80 .text-gray-300,
+.theme-light .bg-\[\#120B24\] .text-gray-300,
+.theme-light .bg-\[\#120B24\]\/75 .text-gray-300,
+.theme-light .bg-\[\#120D23\]\/80 .text-gray-300,
+.theme-light .bg-purple-950\/30 .text-gray-300 {
+  color: #334155 !important;
+}
+
+.theme-light .bg-\[\#130E26\]\/75 .text-gray-400,
+.theme-light .bg-\[\#130E26\]\/60 .text-gray-400,
+.theme-light .bg-\[\#120F26\]\/60 .text-gray-400,
+.theme-light .bg-\[\#120F26\]\/80 .text-gray-400,
+.theme-light .bg-\[\#130E22\]\/80 .text-gray-400,
+.theme-light .bg-\[\#120B24\] .text-gray-400,
+.theme-light .bg-\[\#120B24\]\/75 .text-gray-400,
+.theme-light .bg-\[\#120D23\]\/80 .text-gray-400,
+.theme-light .bg-purple-950\/30 .text-gray-400 {
+  color: #475569 !important;
+}
+
+.theme-light .bg-\[\#130E26\]\/75 .text-\[\#C084FC\],
+.theme-light .bg-\[\#130E26\]\/75 .text-purple-300,
+.theme-light .bg-\[\#120F26\]\/60 .text-\[\#C084FC\],
+.theme-light .bg-\[\#120F26\]\/60 .text-purple-300,
+.theme-light .bg-purple-950\/30 .text-\[\#C084FC\],
+.theme-light .bg-purple-950\/30 .text-purple-300 {
+  color: #7c3aed !important;
+}
+
+/* Timetable block and generic elements formatting inside light mode */
+.theme-light td {
+  border-bottom-color: rgba(138, 43, 226, 0.08) !important;
+}
+
+.theme-light td.text-white {
+  color: #0f172a !important;
+}
+
+.theme-light td.text-gray-300 {
+  color: #334155 !important;
+}
+
+.theme-light td.text-purple-300 {
+  color: #6d28d9 !important;
+}
+
+.theme-light td.text-gray-400 {
+  color: #475569 !important;
+}
+
+.theme-light .hover\:bg-purple-950\/15:hover {
+  background-color: rgba(124, 58, 237, 0.05) !important;
+}
+
+.theme-light .stroke-purple-950 {
+  stroke: #f1f5f9 !important;
+}
+
+/* Liquid-glass Utility */
+.liquid-glass {
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(14px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.08);
+  position: relative; overflow: hidden;
+}
+.liquid-glass::before {
+  content:''; position:absolute; inset:0; border-radius:inherit; padding:1.4px;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.35) 0%, rgba(255,255,255,0.10) 20%,
+    rgba(255,255,255,0) 50%,
+    rgba(255,255,255,0.10) 80%, rgba(255,255,255,0.35) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Shiny Animation */
+@keyframes shiny {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.animate-shiny {
+  animation: shiny 6s linear infinite;
+}
+
+/* Pricing CSS Section EXACTLY as requested */
+.c3-pricing-section {
+  position: relative;
+  padding: 40px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+.c3-watermark-container {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+  margin-top: 40px;
+  z-index: 2;
+}
+.c3-watermark-main {
+  font-size: 9rem;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  filter: url(#c3-noise);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.c3-watermark-line-1 {
+  color: #fff;
+}
+.c3-watermark-line-2 {
+  background: linear-gradient(to right, #091020 0%, #0B2551 25%, #A4F4FD 65%, #00d2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.c3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 60px;
+  transform: translateX(20px);
+  position: relative;
+  z-index: 3;
+}
+.c3-card {
+  background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+  backdrop-filter: blur(14px) brightness(0.91);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 44px;
+  padding: 50px 24px;
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.6s cubic-bezier(.22,1,.36,1);
+  overflow: hidden;
+  position: relative;
+}
+.c3-card::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%);
+  pointer-events:none;
+}
+.c3-card:hover {
+  background: rgba(15,15,15,0.6);
+  border-color: rgba(34,211,238,0.7);
+  transform: translateY(-12px) scale(1.01);
+}
+.c3-card-pro {
+  background: linear-gradient(135deg, rgba(0,0,0,0.85), rgba(0,0,0,0.55));
+}
+.c3-tier-small {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.6);
+}
+.c3-tier-large {
+  font-size: 2.8rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin-top: 8px;
+}
+.c3-desc {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.45);
+  min-height: 3.2em;
+  margin-top: 16px;
+  margin-bottom: 40px;
+  line-height: 1.5;
+}
+.c3-list li {
+  display:flex;
+  align-items:flex-start;
+  gap: 14px;
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+.c3-check {
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background: rgba(255,255,255,0.15);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.c3-btn {
+  background:#fff;
+  color:#000;
+  padding: 10px 32px;
+  border-radius: 100px;
+  font-weight:600;
+  font-size: 0.88rem;
+  margin-top:auto;
+  border:none;
+  cursor:pointer;
+  align-self:center;
+  transition: all 0.3s cubic-bezier(.22,1,.36,1);
+}
+.c3-btn:hover {
+  background:#f5f5f5;
+  transform:scale(1.02);
+  box-shadow: 0 8px 24px rgba(255,255,255,0.15);
+}
+.c3-toggle-wrap {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:12px;
+  width:100%;
+  max-width:1100px;
+  margin-top:32px;
+  padding-right:20px;
+}
+.c3-toggle {
+  width:52px;
+  height:28px;
+  background:#fff;
+  border-radius:100px;
+  position:relative;
+  cursor:pointer;
+  border:none;
+  transition: background 0.3s cubic-bezier(.4,0,.2,1);
+  padding:0;
+}
+.c3-toggle-knob {
+  width:20px;
+  height:20px;
+  background:#000;
+  border-radius:50%;
+  position:absolute;
+  top:4px;
+  left:4px;
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+}
+.c3-toggle.active {
+  background: rgba(255,255,255,0.2);
+}
+.c3-toggle.active .c3-toggle-knob {
+  transform: translateX(24px);
+  background:#fff;
+}
+
+@media (max-width:1024px) {
+  .c3-watermark-main {
+    font-size: 3.5rem;
+    filter:none;
+  }
+  .c3-watermark-line-2 {
+    background:none;
+    -webkit-text-fill-color:#00d2ff;
+    color:#00d2ff;
+  }
+  .c3-grid {
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type: x mandatory;
+    transform:none;
+    width:100vw;
+    padding:0 20px;
+    gap:16px;
+    scrollbar-width:none;
+  }
+  .c3-grid::-webkit-scrollbar {
+    display:none;
+  }
+  .c3-card {
+    flex: 0 0 320px;
+    scroll-snap-align:center;
+  }
+  .c3-toggle-wrap {
+    justify-content:center;
+    padding-right:0;
+  }
+}
+
+/* ==========================================
+   ADVANCED SCROLL ANIMATIONS SYSTEM
+   ========================================== */
+
+/* Drop-in Letter-by-letter Animation */
+@keyframes dropInLetter {
+  0% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Slide-in Letter-by-letter Animation */
+@keyframes slideInLetter {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px) skewX(-30deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) skewX(0);
+  }
+}
+
+/* Parallax Floating Up Particles */
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100px) scale(1.2);
+    opacity: 0;
+  }
+}
+.animate-floatUp {
+  animation: floatUp 12s linear infinite;
+}
+
+/* Fast White Blink Animation (2 times) then returning to static purple */
+@keyframes whiteBlinkTwice {
+  0% { color: #8A2BE2; filter: brightness(1) drop-shadow(0 0 0px rgba(255, 255, 255, 0)); }
+  15% { color: #ffffff; filter: brightness(1.8) drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)); }
+  30% { color: #8A2BE2; filter: brightness(0.4) drop-shadow(0 0 0px rgba(255, 255, 255, 0)); }
+  45% { color: #ffffff; filter: brightness(1.8) drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)); }
+  60% { color: #8A2BE2; filter: brightness(0.4) drop-shadow(0 0 0px rgba(255, 255, 255, 0)); }
+  75% { color: #8A2BE2; filter: brightness(1) drop-shadow(0 0 0px rgba(255, 255, 255, 0)); }
+  100% { color: #8A2BE2; filter: brightness(1) drop-shadow(0 0 0px rgba(255, 255, 255, 0)); }
+}
+.stat-blink-flash {
+  animation: whiteBlinkTwice 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Generic Scroll Reveal Base */
+.scroll-reveal {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Slide Left/Right for One Platform columns */
+.scroll-reveal.slide-from-left {
+  transform: translateX(-100px);
+}
+.scroll-reveal.slide-from-right {
+  transform: translateX(100px);
+}
+
+/* Module Grid Odd/Even with slight rotations and spring overshoot */
+.scroll-reveal.module-card-odd {
+  transform: translateX(-60px) rotate(-5deg);
+}
+.scroll-reveal.module-card-even {
+  transform: translateX(60px) rotate(5deg);
+}
+.scroll-reveal.module-card-odd.animate-in,
+.scroll-reveal.module-card-even.animate-in {
+  opacity: 1;
+  transform: translate(0) rotate(0) !important;
+  transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Testimonial Flipping & Rising */
+.scroll-reveal.testimonial-left {
+  transform: rotateY(-90deg) scale(0.95);
+  transform-style: preserve-3d;
+}
+.scroll-reveal.testimonial-right {
+  transform: rotateY(90deg) scale(0.95);
+  transform-style: preserve-3d;
+}
+.scroll-reveal.testimonial-center {
+  transform: translateY(80px);
+}
+.scroll-reveal.testimonial-left.animate-in,
+.scroll-reveal.testimonial-right.animate-in {
+  opacity: 1;
+  transform: rotateY(0) scale(1) !important;
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scroll-reveal.testimonial-center.animate-in {
+  opacity: 1;
+  transform: translateY(0) !important;
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Testimonial Eyebrow Wave Bounce */
+@keyframes waveBounceLoop {
+  0%, 15%, 100% { transform: translateY(0); }
+  7.5% { transform: translateY(-8px); }
+}
+.animate-wave-letter {
+  display: inline-block;
+  animation: waveBounceLoop 4s ease-in-out infinite;
+}
+
+/* Self-drawing Divider Lines */
+.scroll-reveal.draw-divider-line {
+  background: linear-gradient(90deg, transparent, #8A2BE2, transparent);
+  width: 0%;
+  margin: 0 auto;
+  opacity: 1 !important;
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scroll-reveal.draw-divider-line.animate-in {
+  width: 100% !important;
+}
+
+/* CTA Highlighted Word */
+.scroll-reveal.cta-word {
+  filter: blur(12px);
+  opacity: 0;
+  display: inline-block;
+  transform: translateY(12px);
+  transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scroll-reveal.cta-word.animate-in {
+  filter: blur(0px) !important;
+  opacity: 1;
+  transform: translateY(0) !important;
+}
+
+/* Springy Scale-in for Role Pills */
+.scroll-reveal.cta-role-pill {
+  transform: scale(0);
+  opacity: 0;
+  transition: all 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.scroll-reveal.cta-role-pill.animate-in {
+  transform: scale(1) !important;
+  opacity: 1;
+}
+
+/* Pulsing Radial Glow */
+.bg-radial-glow {
+  background: radial-gradient(circle, rgba(138, 43, 226, 0.18) 0%, transparent 70%);
+}
+
+/* Background Rotating Rings Slow Animations */
+@keyframes spinCW {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes spinCCW {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+.animate-spin-slow-cw {
+  animation: spinCW 25s linear infinite;
+}
+.animate-spin-slow-ccw {
+  animation: spinCCW 30s linear infinite;
+}
+
+/* General Active/Enter style for observed scroll-reveal items */
+.scroll-reveal.animate-in {
+  opacity: 1;
+  transform: translate(0) scale(1) !important;
+}
+
+/* ALL MODULE CARDS CUSTOM HOVER SPECIFICATIONS */
+.custom-module-card {
+  will-change: transform, box-shadow, border-color, opacity;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.3s ease-out;
+}
+
+.custom-module-card:hover,
+.scroll-reveal.module-card-odd.animate-in.custom-module-card:hover,
+.scroll-reveal.module-card-even.animate-in.custom-module-card:hover {
+  transform: translateY(-10px) scale(1.03) !important;
+  border-color: var(--card-accent-to, #8A2BE2) !important;
+  box-shadow: 0 20px 45px var(--card-shadow-color, rgba(138, 43, 226, 0.35)) !important;
+}
+
+/* Badge rotational hover feedback */
+.custom-module-card .hex-badge-wrap {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.custom-module-card:hover .hex-badge-wrap {
+  transform: rotate(360deg);
+}
+
+/* Growing bottom accent line animation */
+.custom-bottom-line {
+  width: 0% !important;
+  transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+.custom-module-card:hover .custom-bottom-line {
+  width: 100% !important;
+}
+
+
+
+

@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About | IRIS 365 — Campus Intelligence Reimagined</title>
+    <!-- Fonts and style loader -->
+    <link rel="stylesheet" href="/src/index.css" />
+    <!-- Lucide Icon Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      /* Smooth Scrolling and Custom Scrollbar */
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background-color: #050010;
+        font-family: 'Inter', sans-serif;
+        color: #ffffff;
+        overflow-x: hidden;
+      }
+      /* Custom background grid overlay */
+      .bg-radial-grid {
+        background: radial-gradient(circle at 50% 50%, #0d0020 0%, #000000 100%);
+      }
+      /* Liquid glass custom classes */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 32px 0 rgba(138, 43, 226, 0.05);
+      }
+      .glass-pill {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      /* Scroll Reveal transition utilities */
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: all 0.5s ease;
+      }
+      /* Stagger delays */
+      .delay-100 { transition-delay: 100ms; }
+      .delay-200 { transition-delay: 200ms; }
+      .delay-300 { transition-delay: 300ms; }
+      .delay-400 { transition-delay: 400ms; }
+      .delay-500 { transition-delay: 500ms; }
+
+      /* Cyber Command Console and Pulse Connection Animations */
+      @keyframes bouncingChevron {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(8px); }
+      }
+      .animate-bounce-chevron {
+        animation: bouncingChevron 1.8s infinite ease-in-out;
+      }
+
+      @keyframes pulseDash {
+        to {
+          stroke-dashoffset: -20;
+        }
+      }
+      .pulse-dash {
+        animation: pulseDash 1.2s linear infinite;
+      }
+
+      @keyframes scanningLine {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(100%); }
+      }
+      .animate-scanning {
+        animation: scanningLine 5s linear infinite;
+      }
+
+      .module-pill.active-module {
+        border-color: rgba(138, 43, 226, 0.7) !important;
+        background: rgba(138, 43, 226, 0.12) !important;
+        box-shadow: 0 0 24px 0 rgba(138, 43, 226, 0.22) !important;
+      }
+
+      .module-pill.active-module .indicator-dot {
+        background-color: #a855f7 !important;
+        box-shadow: 0 0 10px 2px #8a2be2;
+      }
+      
+      .heading-glow {
+        text-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+      }
+    </style>
+  </head>
+  <body class="bg-radial-grid min-h-screen selection:bg-purple-600/40 relative">
+
+    <!-- FIXED TOP NAVBAR -->
+    <header id="navbar" class="fixed top-0 left-0 w-full h-[80px] flex items-center justify-between z-[100] border-b border-white/[0.08] backdrop-blur-[16px] px-6 md:px-10 bg-[#05050f]/70 transition-all duration-300">
+      <div class="w-full max-w-full mx-auto flex items-center justify-between h-full">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 active:scale-[0.98] transition-transform text-left cursor-pointer decoration-none">
+          <div class="flex items-center gap-3">
+            <div class="p-1.5 rounded-full bg-[#8c52ff]/5 shadow-[0_0_30px_rgba(140,82,255,0.25)] flex items-center justify-center shrink-0">
+              <img src="/dark_logo.jpeg" style="height: 44px; width: auto;" alt="IRIS 365 Logo" id="nav-logo" class="shrink-0" />
+            </div>
+            <span class="font-orbitron font-extrabold text-2xl md:text-3xl tracking-wider bg-gradient-to-r from-purple-400 via-white to-purple-300 bg-clip-text text-transparent italic drop-shadow-[0_2px_12px_rgba(138,43,226,0.35)]">
+              IRIS 365
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-[36px]">
+          <a href="index.html#why-iris" class="relative text-white/70 text-[15px] font-semibold tracking-[0.3px] hover:text-white transition-colors duration-205 group font-sans cursor-pointer pb-1">
+            Features
+            <span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#8A2BE2] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-250"></span>
+          </a>
+          <a href="index.html?modules=true" class="relative text-white/70 text-[15px] font-semibold tracking-[0.3px] hover:text-white transition-colors duration-205 group font-sans cursor-pointer pb-1">
+            Modules
+            <span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#8A2BE2] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-250"></span>
+          </a>
+          <a href="about.html" class="relative text-white text-[15px] font-semibold tracking-[0.3px] transition-colors duration-205 group font-sans cursor-pointer pb-1">
+            About
+            <span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#8A2BE2] transform scale-x-100 transition-transform origin-left duration-250"></span>
+          </a>
+          <a href="index.html?contact=true" class="relative text-[#050010] theme-light:text-[#050010] md:text-white/70 text-[15px] font-semibold tracking-[0.3px] hover:text-white transition-colors duration-205 group font-sans cursor-pointer pb-1">
+            Contact
+            <span class="absolute bottom-0 left-0 w-full h-[2px] bg-[#8A2BE2] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-250"></span>
+          </a>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:flex items-center gap-4">
+          <a href="index.html?login=true" class="h-[44px] px-6 border border-white/20 hover:bg-white/10 text-white font-semibold text-[14px] rounded-full transition-all duration-200 cursor-pointer decoration-none flex items-center justify-center tracking-[0.3px]">
+            Login
+          </a>
+          <a href="index.html?demo=true" class="h-[44px] px-6 bg-gradient-to-r from-[#5B14B7] to-[#8A2BE2] hover:brightness-110 text-white font-semibold text-[12px] tracking-[0.05em] uppercase rounded-full transition-all duration-200 shadow-md shadow-purple-950/20 font-orbitron cursor-pointer decoration-none flex items-center justify-center">
+            Get Started
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <div class="flex md:hidden items-center">
+          <button id="mobile-toggle" class="p-2 text-white hover:bg-white/5 rounded-full border border-white/10 transition-colors cursor-pointer" aria-label="Toggle menu">
+            <div class="w-5 h-4.5 flex flex-col justify-between items-center pr-[1px]" id="mobile-hamburger">
+              <span class="w-4.5 h-[2px] bg-white rounded-full transition-all duration-300 bar1"></span>
+              <span class="w-4.5 h-[2px] bg-white rounded-full transition-all duration-200 bar2"></span>
+              <span class="w-4.5 h-[2px] bg-white rounded-full transition-all duration-300 bar3"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden absolute top-[80px] left-0 w-full bg-[#0D0020]/95 backdrop-blur-[20px] border-b border-white/10 p-6 flex flex-col gap-4 z-50 text-center shadow-2xl">
+        <a href="index.html#why-iris" class="text-white/80 py-2.5 text-base hover:text-white font-medium border-b border-white/5 cursor-pointer decoration-none select-none block">Features</a>
+        <a href="index.html?modules=true" class="text-white/80 py-2.5 text-base hover:text-white font-medium border-b border-white/5 cursor-pointer decoration-none select-none block">Modules</a>
+        <a href="about.html" class="text-white py-2.5 text-base font-medium border-b border-purple-500/20 cursor-pointer decoration-none select-none block">About</a>
+        <a href="index.html?contact=true" class="text-white/80 py-2.5 text-base hover:text-white font-medium border-b border-white/5 cursor-pointer decoration-none select-none block">Contact</a>
+        <div class="flex flex-col gap-3 mt-4">
+          <a href="index.html?login=true" class="w-full py-3 border border-white/25 rounded-full text-white font-medium text-sm hover:bg-white/5 cursor-pointer decoration-none block">Login</a>
+          <a href="index.html?demo=true" class="w-full py-3.5 bg-gradient-to-r from-[#5B14B7] to-[#8A2BE2] hover:brightness-110 rounded-full text-white font-orbitron text-[12px] tracking-wider uppercase font-medium cursor-pointer decoration-none block">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+
+    <!-- SECTION 1 — HERO BANNER -->
+    <section class="relative h-[420px] max-h-[420px] w-full flex flex-col justify-center items-center px-4 md:px-8 pt-[80px] z-10 overflow-hidden">
+      <!-- Full Viewport Background Video playing behind it -->
+      <video class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none" autoplay muted loop playsinline xml:lang="en">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4" type="video/mp4" />
+      </video>
+      <!-- Dark overlay for superior readability -->
+      <div class="absolute inset-0 z-0" style="background: linear-gradient(to bottom, rgba(13, 0, 32, 0.85) 0%, rgba(0, 0, 0, 0.7) 100%);"></div>
+
+      <!-- Foreground Content Container -->
+      <div class="relative z-10 text-center max-w-[1000px] mx-auto py-4 flex flex-col items-center">
+        <!-- Breadcrumb navigation -->
+        <div class="flex items-center gap-2 font-sans font-normal text-[0.78rem] text-white/40 mb-3.5 animate-fade-in">
+          <a href="index.html" class="hover:text-white/80 transition-colors cursor-pointer decoration-none">Home</a>
+          <i data-lucide="chevron-right" class="w-3 h-3 text-white/30 shrink-0"></i>
+          <span class="text-white font-medium">About</span>
+        </div>
+
+        <!-- Eyebrow text -->
+        <span class="text-xs uppercase font-medium tracking-[0.25em] text-[#8A2BE2] bg-purple-950/25 px-4 py-1.5 rounded-full border border-purple-500/15 mb-3.5 animate-fade-in block">
+          ABOUT IRIS 365
+        </span>
+
+        <!-- Main Headline -->
+        <h1 class="font-orbitron font-black text-2xl md:text-[2rem] text-white tracking-widest leading-[1.1] max-w-[850px] mb-4 uppercase drop-shadow-[0_4px_16px_rgba(138,43,226,0.15)]">
+          Campus Intelligence,<br/>
+          <span class="bg-gradient-to-r from-purple-400 via-white to-purple-300 bg-clip-text text-transparent">Reimagined.</span>
+        </h1>
+
+        <!-- Subtext -->
+        <p class="font-sans font-light text-white/55 text-xs md:text-[0.875rem] leading-relaxed max-w-[480px] mb-6">
+          IRIS 365 is not just software. It is a new operating layer for Indian educational institutions — built by students, powered by AI, and designed to replace the chaos of manual processes with one unified intelligent platform.
+        </p>
+
+        <!-- Dynamic Credentials Pills block -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-0">
+          <div class="glass-pill rounded-full px-4 py-1.5 flex items-center gap-2 text-white font-sans font-medium text-[0.72rem] md:text-xs shadow-lg shadow-black/30 border border-white/12">
+            <i data-lucide="shield" class="w-3.5 h-3.5 text-[#8A2BE2]"></i>
+            <span>DPIIT Registered</span>
+          </div>
+          <div class="glass-pill rounded-full px-4 py-1.5 flex items-center gap-2 text-white font-sans font-medium text-[0.72rem] md:text-xs shadow-lg shadow-black/30 border border-white/12">
+            <i data-lucide="check" class="w-3.5 h-3.5 text-[#8A2BE2]"></i>
+            <span>ISO 9001:2015 Certified</span>
+          </div>
+          <div class="glass-pill rounded-full px-4 py-1.5 flex items-center gap-2 text-white font-sans font-medium text-[0.72rem] md:text-xs shadow-lg shadow-black/30 border border-white/12">
+            <i data-lucide="building" class="w-3.5 h-3.5 text-[#8A2BE2]"></i>
+            <span>SIN Education and Technology Pvt. Ltd.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 2 — THE STORY IN NUMBERS -->
+    <section id="section-stats" class="w-full py-14 md:py-16 px-6 md:px-12 relative overflow-hidden z-10 border-b border-white/5">
+      <div class="max-w-[1250px] mx-auto">
+        <!-- Section Title block -->
+        <div class="text-center mb-16">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-white/40 uppercase mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#8A2BE2]"></span>
+            OUR IMPACT
+          </div>
+        </div>
+
+        <!-- Grid of four big stats separating on desktop with vertical lines -->
+        <div class="glass-card rounded-[24px] grid grid-cols-1 md:grid-cols-4 p-8 md:p-12 relative overflow-hidden gap-10 md:gap-0">
+          
+          <!-- Stat 1 -->
+          <div class="flex flex-col items-center text-center px-4 md:border-r border-white/10 last:border-0 relative">
+            <div class="font-orbitron font-black text-5xl md:text-6xl text-[#8A2BE2] tracking-wider transition-all duration-300 drop-shadow-[0_4px_16px_rgba(138,43,226,0.3)] mb-3">
+              <span class="count-up font-orbitron" data-target="10">0</span>+
+            </div>
+            <div class="font-sans font-light text-[0.75rem] tracking-widest text-white/40 uppercase">
+              MODULES BUILT
+            </div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="flex flex-col items-center text-center px-4 md:border-r border-white/10 last:border-0 relative">
+            <div class="font-orbitron font-black text-5xl md:text-6xl text-[#8A2BE2] tracking-wider transition-all duration-300 drop-shadow-[0_4px_16px_rgba(138,43,226,0.3)] mb-3">
+              <span class="count-up font-orbitron" data-target="11">0</span>
+            </div>
+            <div class="font-sans font-light text-[0.75rem] tracking-widest text-white/40 uppercase">
+              ROLE DASHBOARDS
+            </div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="flex flex-col items-center text-center px-4 md:border-r border-white/10 last:border-0 relative">
+            <div class="font-orbitron font-black text-5xl md:text-6xl text-[#8A2BE2] tracking-wider transition-all duration-300 drop-shadow-[0_4px_16px_rgba(138,43,226,0.3)] mb-3">
+              <span class="count-up font-orbitron" data-target="1247">0</span>
+            </div>
+            <div class="font-sans font-light text-[0.75rem] tracking-widest text-white/40 uppercase">
+              STUDENTS ON PLATFORM
+            </div>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="flex flex-col items-center text-center px-4 last:border-0 relative">
+            <div class="font-orbitron font-black text-5xl md:text-6xl text-[#8A2BE2] tracking-wider transition-all duration-300 drop-shadow-[0_4px_16px_rgba(138,43,226,0.3)] mb-3">
+              <span class="count-up font-orbitron" data-target="365">0</span>
+            </div>
+            <div class="font-sans font-light text-[0.75rem] tracking-widest text-white/40 uppercase">
+              DAYS UPTIME COMMITMENT
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 3 — WHAT IS IRIS 365 — INTERACTIVE INFOGRAPHIC -->
+    <section class="w-full py-14 md:py-16 px-6 md:px-12 relative overflow-hidden z-10 border-b border-white/5">
+      <div class="max-w-[1250px] mx-auto">
+        <!-- Title & Sub -->
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#8A2BE2] uppercase mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#8A2BE2]"></span>
+            WHAT WE BUILD
+          </div>
+          <h2 class="font-orbitron font-black text-2xl sm:text-3.5xl text-white tracking-widest uppercase mb-3">
+            One platform. Every campus function.
+          </h2>
+        </div>
+
+        <!-- THE CYBER COMMAND INTERACTIVE CENTER -->
+        <!-- Fixed size grid on desktop, beautifully stacks on mobile -->
+        <div id="command-dashboard" class="relative w-full max-w-[1200px] mx-auto min-h-[580px] grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-4 pb-8 select-none z-20">
+          
+          <!-- Background SVG connection layer for curved lines -->
+          <div class="absolute inset-0 pointer-events-none z-0 hidden lg:block">
+            <svg id="connections-svg" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+
+          <!-- COLUMN 1: CORE MODULES (Left Hand Side) -->
+          <div class="lg:col-span-3 flex flex-col justify-between gap-3 z-10">
+            <div class="text-left mb-2 px-1">
+              <span class="text-[0.68rem] font-bold text-purple-400 font-orbitron tracking-widest uppercase">CORE OPERATIONALS</span>
+              <p class="text-[0.72rem] text-white/40 font-sans font-light">Direct on-campus workflow bases</p>
+            </div>
+            
+            <!-- Left Item 1: Campus Core -->
+            <div id="left-item-1" data-module="core" class="module-pill active-module group glass-card rounded-[14px] p-3.5 flex items-center gap-3 border border-white/8 hover:border-purple-500/50 cursor-pointer transition-all duration-300 shadow-md">
+              <div class="w-9 h-9 rounded-lg bg-purple-950/40 border border-purple-500/20 flex items-center justify-center text-purple-300 group-hover:bg-[#8A2BE2]/15 group-hover:text-white transition-all">
+                <i data-lucide="graduation-cap" class="w-4.5 h-4.5"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-orbitron font-semibold text-xs text-white tracking-wide truncate">Campus Core</h4>
+                <p class="text-[0.62rem] text-white/50 truncate font-sans">Attendance, grading, exams</p>
+              </div>
+              <span class="w-1.5 h-1.5 rounded-full bg-purple-500 shadow-sm shadow-purple-500 indicator-dot"></span>
+            </div>
+
+            <!-- Left Item 2: Canteen -->
+            <div id="left-item-2" data-module="canteen" class="module-pill group glass-card rounded-[14px] p-3.5 flex items-center gap-3 border border-white/8 hover:border-purple-500/50 cursor-pointer transition-all duration-300 shadow-md">
+              <div class="w-9 h-9 rounded-lg bg-purple-950/40 border border-purple-500/20 flex items-center justify-center text-purple-300 group-hover:bg-[#8A2BE2]/15 group-hover:text-white transition-all">
+                <i data-lucide="utensils" class="w-4.5 h-4.5"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-orbitron font-semibold text-xs text-white tracking-wide truncate">Canteen Pay</h4>
+                <p class="text-[0.62rem] text-white/50 truncate font-sans">Queues, contactless billing</p>
+              </div>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/10 indicator-dot"></span>
+            </div>
+
+            <!-- Left Item 3: FitZone -->
+            <div id="left-item-3" data-module="fitzone" class="module-pill group glass-card rounded-[14px] p-3.5 flex items-center gap-3 border border-white/8 hover:border-purple-500/50 cursor-pointer transition-all duration-300 shadow-md">
+              <div class="w-9 h-9 rounded-lg bg-purple-950/40 border border-purple-500/20 flex items-center justify-center text-purple-300 group-hover:bg-[#8A2BE2]/15 group-hover:text-white transition-all">
+                <i data-lucide="dumbbell" class="w-4.5 h-4.5"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-orbitron font-semibold text-xs text-white tracking-wide truncate">FitZone</h4>
+                <p class="text-[0.62rem] text-white/50 truncate font-sans">Gym, slots, inventories</p>
+              </div>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/10 indicator-dot"></span>
+            </div>
+
+            <!-- Left Item 4: Events -->
+            <div id="left-item-4" data-module="events" class="module-pill group glass-card rounded-[14px] p-3.5 flex items-center gap-3 border border-white/8 hover:border-purple-500/50 cursor-pointer transition-all duration-300 shadow-md">
+              <div class="w-9 h-9 rounded-lg bg-purple-950/40 border border-purple-500/20 flex items-center justify-center text-purple-300 group-hover:bg-[#8A2BE2]/15 group-hover:text-white transition-all">
+                <i data-lucide="calendar" class="w-4.5 h-4.5"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-orbitron font-semibold text-xs text-white tracking-wide truncate">Events Hub</h4>
+                <p class="text-[0.62rem] text-white/50 truncate font-sans">Tickets, auto slot booking</p>
+              </div>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/10 indicator-dot"></span>
+            </div>
+
+            <!-- Left Item 5: Hostel -->
+            <div id="left-item-5" data-module="hostel" class="module-pill group glass-card rounded-[14px] p-3.5 flex items-center gap-3 border border-white/8 hover:border-purple-500/50 cursor-pointer transition-all duration-300 shadow-md">
+              <div class="w-9 h-9 rounded-lg bg-purple-950/40 border border-purple-500/20 flex items-center justify-center text-purple-300 group-hover:bg-[#8A2BE2]/15 group-hover:text-white transition-all">
+                <i data-lucide="bed" class="w-4.5 h-4.5"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-orbitron font-semibold text-xs text-white tracking-wide truncate">Luxe Hostel</h4>
+                <p class="text-[0.62rem] text-white/50 truncate font-sans">Room allocator, outpass</p>
+              </div>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/10 indicator-dot"></span>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: THE CENTRAL PROCESSOR (Center Console Monitor) -->
+          <div class="lg:col-span-6 flex flex-col justify-center gap-4 z-10">
+            <!-- Center Monitor Housing -->
+            <div id="center-console" class="relative w-full rounded-2xl bg-black/75 backdrop-blur-xl border border-purple-500/30 shadow-[0_0_50px_rgba(138,43,226,0.18)] p-6 flex flex-col justify-between overflow-hidden sm:min-h-[440px]">
+              
+              <!-- Scanning effect overlay -->
+              <div class="absolute inset-0 bg-gradient-to-b from-transparent via-purple-500/2 to-transparent pointer-events-none bg-[length:100%_4px] animate-scanning z-0"></div>
+              
+              <!-- Header HUD bar -->
+              <div class="flex items-center justify-between border-b border-purple-500/20 pb-3 relative z-10">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-500/70"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/70"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70 animate-pulse"></span>
+                  <span class="font-mono text-[0.65rem] text-[#8A2BE2] uppercase tracking-wider pl-1.5 font-bold">TERMINAL: MON_01 // SECURE_LINK</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[0.65rem] text-white/30 uppercase tracking-widest bg-purple-950/40 border border-purple-500/10 px-2 py-0.5 rounded">STATUS: OPTIMIZED</span>
+                </div>
+              </div>
+
+              <!-- Main central content panel (dynamically changes content) -->
+              <div class="flex-1 py-5 flex flex-col justify-between relative z-10 text-left">
+                <!-- Title & taglines -->
+                <div class="mb-4">
+                  <div class="flex items-center justify-between gap-3 mb-1">
+                    <h3 id="monitor-name" class="font-orbitron font-black text-xl lg:text-2xl text-white tracking-widest uppercase">Campus Core</h3>
+                    <span id="monitor-status" class="bg-purple-500/10 border border-purple-500/30 text-purple-300 text-[0.58rem] font-bold tracking-widest rounded px-2 py-0.5 uppercase">ACTIVE</span>
+                  </div>
+                  <p id="monitor-tagline" class="font-sans font-light text-xs text-purple-200/75 leading-relaxed">The central nervous system of modern campus operations.</p>
+                </div>
+
+                <!-- Core Parameters Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-b border-white/5 py-4 my-3">
+                  <!-- AI Solver Spec -->
+                  <div class="flex flex-col gap-1">
+                    <span class="font-mono text-[0.58rem] text-white/40 tracking-wider uppercase">INTELLIGENT DECISION ENGINE</span>
+                    <span id="monitor-ai" class="font-orbitron font-semibold text-[0.68rem] text-white tracking-wide block">Dynamic Timetable Solver & Predictive Attendance Analytics</span>
+                  </div>
+                  <!-- Persona/Target roles Spec -->
+                  <div class="flex flex-col gap-1">
+                    <span class="font-mono text-[0.58rem] text-white/40 tracking-wider uppercase">PERMITTED USERS & CORES</span>
+                    <span id="monitor-roles" class="font-sans font-light text-[0.68rem] text-white/80 block">Admin, Students, Parents</span>
+                  </div>
+                </div>
+
+                <!-- Sub Features Bullet list -->
+                <div class="flex-1 mt-1 mb-2">
+                  <span class="font-mono text-[0.58rem] text-white/40 tracking-wider uppercase block mb-2">TELEMETRY DIAGNOSTICS & SYSTEM FEATURES</span>
+                  <ul id="monitor-features" class="flex flex-col gap-1.5 m-0 p-0 list-none">
+                    <li class="flex items-start gap-2.5">
+                      <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0"></i>
+                      <span class="font-sans font-light text-xs text-white/70">Smart automated timetabling and exam routing</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0"></i>
+                      <span class="font-sans font-light text-xs text-white/70">Biometric and digital attendance tracking mechanisms</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0"></i>
+                      <span class="font-sans font-light text-xs text-white/70">Integrated grading, exam compilation and digitised cards</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Footer info panel with logo and telemetry KPI metrics -->
+              <div class="border-t border-purple-500/20 pt-3 mt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 relative z-10 text-left">
+                <div class="flex items-center gap-3">
+                  <img src="/dark_logo.jpeg" class="w-7 h-auto filter drop-shadow-[0_0_8px_rgba(138,43,226,0.5)]" alt="Monitor logo" />
+                  <div class="flex flex-col">
+                    <span class="font-orbitron font-black text-[0.62rem] text-white leading-tight">SYSTEM IRIS 365</span>
+                    <span class="font-mono text-[0.55rem] text-white/40 leading-none">RECIRCULATION ACTIVE</span>
+                  </div>
+                </div>
+                <!-- Dynamic Telemetry telemetry KPI -->
+                <div class="flex items-center gap-4">
+                  <div class="flex flex-col">
+                    <span class="font-mono text-[0.52rem] text-white/35 uppercase leading-none">REACTION LATENCY</span>
+                    <span id="monitor-latency" class="font-mono text-[0.68rem] text-emerald-400 font-bold mt-0.5 heading-glow">&lt; 24ms Compile</span>
+                  </div>
+                  <div class="w-[1px] h-6 bg-white/10"></div>
+                  <div class="flex flex-col">
+                    <span class="font-mono text-[0.52rem] text-white/35 uppercase leading-none">PILOT UPTIME</span>
+                    <span class="font-mono text-[0.68rem] text-emerald-400 font-bold mt-0.5 heading-glow">99.98% SLA</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- COLUMN 3: ENTERPRISE ECOSYSTEM MODULES (Right Hand Side) -->
+          <div class="lg:col-span-3 flex flex-col justify-between gap-3 z-10">
+            <div class="text-left mb-2 px-1">
+              <span class="text-[0.68rem] font-bold text-purple-400 font-orbitron tracking-widest uppercase">ENTERPRISE EXTENSIONS</span>
+              <p class="text-[0.72rem] text-white/40 font-sans font-light">Deep service-specific connectors</p>
+            </div>
+
+            <!-- Right Item 1: Library Plus -->
+            <div id="right-item-1" data-module="library" class="module-pill group glass-card rounded-[14px] p-3.5 flex items-center gap-3 border border-white/8 hover:border-purple-500/50 cursor-pointer transition-all duration-300 shadow-md">
+              <div class="w-9 h-9 rounded-lg bg-purple-950/40 border border-purple-500/20 flex items-center justify-center text-purple-300 group-hover:bg-[#8A2BE2]/15 group-hover:text-white transition-all">
+                <i data-lucide="book" class="w-4.5 h-4.5"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-orbitron font-semibold text-xs text-white tracking-wide truncate">Library Plus</h4>
+                <p class="text-[0.62rem] text-white/50 truncate font-sans">AI book recommendations</p>
+              </div>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/10 indicator-dot"></span>
+            </div>
+
+            <!-- Right Item 2: Transit -->
+            <div id="right-item-2" data-module="transit" class="module-pill group glass-card rounded-[14px] p-3.5 flex items-center gap-3 border border-white/8 hover:border-purple-500/50 cursor-pointer transition-all duration-300 shadow-md">
+              <div class="w-9 h-9 rounded-lg bg-purple-950/40 border border-purple-500/20 flex items-center justify-center text-purple-300 group-hover:bg-[#8A2BE2]/15 group-hover:text-white transition-all">
+                <i data-lucide="bus" class="w-4.5 h-4.5"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-orbitron font-semibold text-xs text-white tracking-wide truncate">Transit Tracker</h4>
+                <p class="text-[0.62rem] text-white/50 truncate font-sans">Live GPS tracking & dispatcher</p>
+              </div>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/10 indicator-dot"></span>
+            </div>
+
+            <!-- Right Item 3: Gate Link -->
+            <div id="right-item-3" data-module="gate" class="module-pill group glass-card rounded-[14px] p-3.5 flex items-center gap-3 border border-white/8 hover:border-purple-500/50 cursor-pointer transition-all duration-300 shadow-md">
+              <div class="w-9 h-9 rounded-lg bg-purple-950/40 border border-purple-500/20 flex items-center justify-center text-purple-300 group-hover:bg-[#8A2BE2]/15 group-hover:text-white transition-all">
+                <i data-lucide="lock" class="w-4.5 h-4.5"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-orbitron font-semibold text-xs text-white tracking-wide truncate">Gate Link</h4>
+                <p class="text-[0.62rem] text-white/50 truncate font-sans">Biometrics, QR security logs</p>
+              </div>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/10 indicator-dot"></span>
+            </div>
+
+            <!-- Right Item 4: Director Board -->
+            <div id="right-item-4" data-module="director" class="module-pill group glass-card rounded-[14px] p-3.5 flex items-center gap-3 border border-white/8 hover:border-purple-500/50 cursor-pointer transition-all duration-300 shadow-md">
+              <div class="w-9 h-9 rounded-lg bg-purple-950/40 border border-purple-500/20 flex items-center justify-center text-purple-300 group-hover:bg-[#8A2BE2]/15 group-hover:text-white transition-all">
+                <i data-lucide="bar-chart-2" class="w-4.5 h-4.5"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-orbitron font-semibold text-xs text-white tracking-wide truncate">Director Board</h4>
+                <p class="text-[0.62rem] text-white/50 truncate font-sans">Strategic financial analytics</p>
+              </div>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/10 indicator-dot"></span>
+            </div>
+
+            <!-- Right Item 5: AI Concierge -->
+            <div id="right-item-5" data-module="concierge" class="module-pill group glass-card rounded-[14px] p-3.5 flex items-center gap-3 border border-white/8 hover:border-purple-500/50 cursor-pointer transition-all duration-300 shadow-md">
+              <div class="w-9 h-9 rounded-lg bg-purple-950/40 border border-purple-500/20 flex items-center justify-center text-[#8A2BE2] group-hover:bg-[#8A2BE2]/15 group-hover:text-white transition-all">
+                <i data-lucide="bot" class="w-4.5 h-4.5 text-purple-300"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="font-orbitron font-semibold text-xs text-white tracking-wide truncate">AI Concierge</h4>
+                <p class="text-[0.62rem] text-white/50 truncate font-sans">Bilingual context search</p>
+              </div>
+              <span class="w-1.5 h-1.5 rounded-full bg-white/10 indicator-dot"></span>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- CORE VALUES ROW BELOW THE GRID -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+          
+          <!-- Card 1: Modular Platform -->
+          <div class="glass-card rounded-[16px] p-8 hover:border-[#8A2BE2]/50 hover:shadow-[0_8px_32px_rgba(138,43,226,0.15)] transition-all duration-300 transform translate-y-8 opacity-0 reveal">
+            <div class="w-12 h-12 rounded-xl bg-purple-950/30 border border-purple-500/20 flex items-center justify-center text-[#8A2BE2] mb-6">
+              <i data-lucide="layers" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-orbitron font-bold text-lg text-white mb-3">Modular Platform</h3>
+            <p class="font-sans font-light text-sm text-white/60 leading-relaxed">
+              Choose only the modules your institution needs. Pay per module, not for a full locked suite.
+            </p>
+          </div>
+
+          <!-- Card 2: AI-Powered -->
+          <div class="glass-card rounded-[16px] p-8 hover:border-[#8A2BE2]/50 hover:shadow-[0_8px_32px_rgba(138,43,226,0.15)] transition-all duration-300 transform translate-y-8 opacity-0 reveal delay-150">
+            <div class="w-12 h-12 rounded-xl bg-purple-950/30 border border-purple-500/20 flex items-center justify-center text-[#8A2BE2] mb-6">
+              <i data-lucide="brain" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-orbitron font-bold text-lg text-white mb-3">AI-Powered</h3>
+            <p class="font-sans font-light text-sm text-white/60 leading-relaxed">
+              Every module has AI automation built in — from room allocation to book recommendations to route management.
+            </p>
+          </div>
+
+          <!-- Card 3: Student Built -->
+          <div class="glass-card rounded-[16px] p-8 hover:border-[#8A2BE2]/50 hover:shadow-[0_8px_32px_rgba(138,43,226,0.15)] transition-all duration-300 transform translate-y-8 opacity-0 reveal delay-300">
+            <div class="w-12 h-12 rounded-xl bg-purple-950/30 border border-purple-500/20 flex items-center justify-center text-[#8A2BE2] mb-6">
+              <i data-lucide="code" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-orbitron font-bold text-lg text-white mb-3">Student Built</h3>
+            <p class="font-sans font-light text-sm text-white/60 leading-relaxed">
+              Built by India's next-gen AI engineers under the Student Partnership Program 2026 by SIN Education and Technology Private Limited.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 4 — THE PROBLEM WE SOLVE — ANIMATED PROBLEM CARDS -->
+    <section class="w-full py-14 md:py-16 px-6 md:px-12 relative overflow-hidden z-10 border-b border-white/5">
+      <div class="max-w-[1250px] mx-auto">
+        <!-- Heading -->
+        <div class="text-center mb-16">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#8A2BE2] uppercase mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#8A2BE2]"></span>
+            THE PROBLEM
+          </div>
+          <h2 class="font-orbitron font-black text-3xl sm:text-4xl text-white tracking-widest uppercase mb-4">
+            Indian campuses are running on chaos — not systems.
+          </h2>
+        </div>
+
+        <!-- 6 problem cards in 3x2 grid, staggered entrance -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 pb-12">
+          
+          <!-- Card 1 -->
+          <div class="glass-card rounded-[14px] p-6 border-l-[3px] border-l-[#8A2BE2] relative flex flex-col justify-between transition-all duration-300 hover:translate-y-[-4px] opacity-0 reveal">
+            <div>
+              <div class="text-[#8A2BE2] mb-4">
+                <i data-lucide="users" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-orbitron font-bold text-base text-white tracking-wide uppercase mb-3">Manual Attendance</h3>
+              <p class="font-sans font-light text-xs text-white/60 leading-relaxed mb-6">
+                Still using registers and Excel sheets in 2026, leading to proxy attendance and huge compilation delays.
+              </p>
+            </div>
+            <div class="self-end">
+              <span class="text-[0.68em] text-red-400 font-bold tracking-widest bg-red-950/30 border border-red-500/20 rounded-full px-3 py-1 uppercase">UNSOLVED</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="glass-card rounded-[14px] p-6 border-l-[3px] border-l-[#8A2BE2] relative flex flex-col justify-between transition-all duration-300 hover:translate-y-[-4px] opacity-0 reveal delay-100">
+            <div>
+              <div class="text-[#8A2BE2] mb-4">
+                <i data-lucide="utensils" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-orbitron font-bold text-base text-white tracking-wide uppercase mb-3">Canteen Chaos</h3>
+              <p class="font-sans font-light text-xs text-white/60 leading-relaxed mb-6">
+                Long queues, cash only, no pre-ordering possible, leading to missed student lunches and staff exhaustion.
+              </p>
+            </div>
+            <div class="self-end">
+              <span class="text-[0.68em] text-red-400 font-bold tracking-widest bg-red-950/30 border border-red-500/20 rounded-full px-3 py-1 uppercase">UNSOLVED</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="glass-card rounded-[14px] p-6 border-l-[3px] border-l-[#8A2BE2] relative flex flex-col justify-between transition-all duration-300 hover:translate-y-[-4px] opacity-0 reveal delay-200">
+            <div>
+              <div class="text-[#8A2BE2] mb-4">
+                <i data-lucide="calendar" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-orbitron font-bold text-base text-white tracking-wide uppercase mb-3">Event Mismanagement</h3>
+              <p class="font-sans font-light text-xs text-white/60 leading-relaxed mb-6">
+                WhatsApp groups, paper forms, zero data tracking. Chaotic seat allocations and poor feedback reporting formats.
+              </p>
+            </div>
+            <div class="self-end">
+              <span class="text-[0.68em] text-red-400 font-bold tracking-widest bg-red-950/30 border border-red-500/20 rounded-full px-3 py-1 uppercase">UNSOLVED</span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="glass-card rounded-[14px] p-6 border-l-[3px] border-l-[#8A2BE2] relative flex flex-col justify-between transition-all duration-300 hover:translate-y-[-4px] opacity-0 reveal delay-300">
+            <div>
+              <div class="text-[#8A2BE2] mb-4">
+                <i data-lucide="circle-dashed" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-orbitron font-bold text-base text-white tracking-wide uppercase mb-3">Fee Confusion</h3>
+              <p class="font-sans font-light text-xs text-white/60 leading-relaxed mb-6">
+                No real-time clear logs or status panels for families. Parents constantly calling offices asking for payment reconciliations.
+              </p>
+            </div>
+            <div class="self-end">
+              <span class="text-[0.68em] text-red-400 font-bold tracking-widest bg-red-950/30 border border-red-500/20 rounded-full px-3 py-1 uppercase">UNSOLVED</span>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="glass-card rounded-[14px] p-6 border-l-[3px] border-l-[#8A2BE2] relative flex flex-col justify-between transition-all duration-300 hover:translate-y-[-4px] opacity-0 reveal delay-400">
+            <div>
+              <div class="text-[#8A2BE2] mb-4">
+                <i data-lucide="bed" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-orbitron font-bold text-base text-white tracking-wide uppercase mb-3">Hostel Hassles</h3>
+              <p class="font-sans font-light text-xs text-white/60 leading-relaxed mb-6">
+                Manual room allotment grids, no warden tracking, slow complaint tickets that stay unattended for weeks.
+              </p>
+            </div>
+            <div class="self-end">
+              <span class="text-[0.68em] text-red-400 font-bold tracking-widest bg-red-950/30 border border-red-500/20 rounded-full px-3 py-1 uppercase">UNSOLVED</span>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="glass-card rounded-[14px] p-6 border-l-[3px] border-l-[#8A2BE2] relative flex flex-col justify-between transition-all duration-300 hover:translate-y-[-4px] opacity-0 reveal delay-500">
+            <div>
+              <div class="text-[#8A2BE2] mb-4">
+                <i data-lucide="bar-chart-2" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-orbitron font-bold text-base text-white tracking-wide uppercase mb-3">Zero Analytics</h3>
+              <p class="font-sans font-light text-xs text-white/60 leading-relaxed mb-6">
+                Directors have NO real-time overview or centralized metrics diagnostics regarding resource usage, operations, or complaints.
+              </p>
+            </div>
+            <div class="self-end">
+              <span class="text-[0.68em] text-red-400 font-bold tracking-widest bg-red-950/30 border border-red-500/20 rounded-full px-3 py-1 uppercase">UNSOLVED</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom full width solver indicator -->
+        <div class="glass-card rounded-[16px] p-6 border-l-[4px] border-l-[#8A2BE2] flex items-center justify-center text-center mt-6 reveal">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+              <i data-lucide="check" class="w-5 h-5"></i>
+            </div>
+            <span class="font-orbitron font-bold text-[#E2E8F0] tracking-wide uppercase text-sm md:text-base">
+              IRIS 365 SOLVES ALL 6 — IN ONE SECURE LOGIN.
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- SECTION 5 — DEVELOPED BY -->
+    <section class="w-full py-14 md:py-16 px-6 md:px-12 relative overflow-hidden z-10 border-b border-white/5">
+      <div class="max-w-[950px] mx-auto text-center">
+        <!-- Eyebrow -->
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#8A2BE2] uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#8A2BE2]"></span>
+            DEVELOPED BY
+          </div>
+        </div>
+
+        <!-- Big developed-by glass panel with radial glow -->
+        <div class="glass-card rounded-[20px] p-8 md:p-12 relative overflow-hidden text-center shadow-xl border border-white/10 bg-radial-glow">
+          <!-- Logo centered -->
+          <img src="/dark_logo.jpeg" alt="IRIS 365 Logo large" class="mx-auto h-[64px] w-auto mb-6 drop-shadow-[0_0_24px_rgba(138,43,226,0.3)] animate-pulse" />
+          
+          <!-- Company Name text -->
+          <h3 class="font-orbitron font-extrabold text-2xl text-white tracking-widest uppercase mb-4">
+            SIN Education and Technology Pvt. Ltd.
+          </h3>
+
+          <!-- Subtitle -->
+          <p class="font-sans font-light text-white/55 text-sm md:text-base leading-relaxed max-w-[650px] mx-auto mb-10">
+            A flagship initiative under our <strong class="text-purple-400 font-semibold font-orbitron">Student Partnership Program 2026</strong> — where top AI and ML students build, deploy, and maintain real production-ready software systems for real institutional clients.
+          </p>
+
+          <!-- Two nested card grid inside corporate credentials -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+            
+            <!-- Left Info column -->
+            <div class="glass-card rounded-[14px] p-6 border border-white/5 bg-black/40 flex flex-col gap-4">
+              <div class="flex items-center gap-3.5 text-white/80">
+                <div class="text-[#8A2BE2] w-5 h-5 flex items-center justify-center">
+                  <i data-lucide="globe" class="w-4.5 h-4.5"></i>
+                </div>
+                <a href="https://sintechnologies.in" target="_blank" class="text-purple-400 font-sans font-medium hover:underline text-sm truncate">sintechnologies.in</a>
+              </div>
+              <div class="flex items-center gap-3.5 text-white/80">
+                <div class="text-[#8A2BE2] w-5 h-5 flex items-center justify-center">
+                  <i data-lucide="mail" class="w-4.5 h-4.5"></i>
+                </div>
+                <a href="mailto:contact@sintechnologies.in" class="text-white hover:underline text-xs md:text-sm truncate">contact@sintechnologies.in</a>
+              </div>
+              <div class="flex items-center gap-3.5 text-white/80">
+                <div class="text-[#8A2BE2] w-5 h-5 flex items-center justify-center">
+                  <i data-lucide="map-pin" class="w-4.5 h-4.5"></i>
+                </div>
+                <span class="font-sans font-light text-left text-white/50 text-xs md:text-sm">Jodhpur, Rajasthan</span>
+              </div>
+            </div>
+
+            <!-- Right Badge column -->
+            <div class="glass-card rounded-[14px] p-6 border border-white/5 bg-black/40 flex flex-col gap-4 py-6 justify-center">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-white/80">
+                  <i data-lucide="shield" class="w-4 h-4 text-emerald-400"></i>
+                  <span class="font-sans font-medium text-xs text-white">DPIIT Registered</span>
+                </div>
+                <span class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[0.62rem] font-bold tracking-wider rounded-md px-2 py-0.5 uppercase">Compliant</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-white/80">
+                  <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
+                  <span class="font-sans font-medium text-xs text-white">ISO 9001:2015</span>
+                </div>
+                <span class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[0.62rem] font-bold tracking-wider rounded-md px-2 py-0.5 uppercase">Certified</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-white/80">
+                  <i data-lucide="star" class="w-4 h-4 text-[#8A2BE2]"></i>
+                  <span class="font-sans font-medium text-xs text-white">SPP Program 2026</span>
+                </div>
+                <span class="bg-[#8A2BE2]/15 border border-[#8A2BE2]/30 text-purple-300 text-[0.62rem] font-bold tracking-wider rounded-md px-2 py-0.5 uppercase">Active</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 6 — TEAM -->
+    <section class="w-full py-14 md:py-16 px-6 md:px-12 relative overflow-hidden z-10 border-b border-white/5">
+      <div class="max-w-[1250px] mx-auto">
+        <!-- Headline -->
+        <div class="text-center mb-16">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#8A2BE2] uppercase mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#8A2BE2]"></span>
+            THE TEAM
+          </div>
+          <h2 class="font-orbitron font-black text-3xl sm:text-4xl text-white tracking-widest uppercase mb-4">
+            Built by students. Guided by vision.
+          </h2>
+        </div>
+
+        <!-- LEADERSHIP ROW (circular cards) -->
+        <div class="flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16 mt-12 pb-12">
+          
+          <!-- Founder Er. Harshvardhan Purohit -->
+          <div class="glass-card rounded-[24px] p-8 w-full max-w-[340px] text-center flex flex-col items-center transition-all duration-300 hover:border-[#8A2BE2] opacity-0 reveal">
+            <!-- Circular image placeholder -->
+            <div class="w-[140px] h-[140px] rounded-full border-[3.5px] border-[#8A2BE2] bg-gradient-to-tr from-[#1A004B] to-[#5B14B7] shadow-lg shadow-purple-950/20 flex items-center justify-center mb-6">
+              <span class="font-orbitron font-bold text-3xl text-white">HP</span>
+            </div>
+            <!-- Identity details -->
+            <h3 class="font-orbitron font-black text-lg text-white tracking-wider mb-2">Er. Harshvardhan Purohit</h3>
+            <span class="font-sans font-light text-xs text-white/55 mb-4 leading-relaxed block">
+              Founder and CEO,<br/>SIN Education and Technology Pvt. Ltd.
+            </span>
+            <!-- Badge -->
+            <span class="bg-[#8A2BE2]/15 border border-[#8A2BE2]/30 text-purple-300 text-[0.72rem] font-medium tracking-wider px-3.5 py-1.5 rounded-full block">
+              Mentor and Visionary
+            </span>
+          </div>
+
+          <!-- Lead Dev Siddharth Singh -->
+          <div class="glass-card rounded-[24px] p-8 w-full max-w-[340px] text-center flex flex-col items-center transition-all duration-300 hover:border-[#8A2BE2] opacity-0 reveal delay-200">
+            <!-- Circular image placeholder -->
+            <div class="w-[140px] h-[140px] rounded-full border-[3.5px] border-[#8A2BE2] bg-gradient-to-tr from-[#1A004B] to-[#5B14B7] shadow-lg shadow-purple-950/20 flex items-center justify-center mb-6">
+              <span class="font-orbitron font-bold text-3xl text-white">SS</span>
+            </div>
+            <!-- Identity details -->
+            <h3 class="font-orbitron font-black text-lg text-white tracking-wider mb-2">Siddharth Singh</h3>
+            <span class="font-sans font-light text-xs text-white/55 mb-4 leading-relaxed block">
+              Lead Developer,<br/>IRIS 365
+            </span>
+            <!-- Badge -->
+            <span class="bg-[#8A2BE2]/15 border border-[#8A2BE2]/30 text-purple-300 text-[0.72rem] font-medium tracking-wider px-3.5 py-1.5 rounded-full block">
+              Full Stack and AI
+            </span>
+          </div>
+
+        </div>
+
+
+        <!-- DEVELOPMENT TEAM SUBSECTION -->
+        <div class="mt-20 flex flex-col items-center">
+          <h3 class="font-orbitron font-semibold text-lg text-white uppercase tracking-widest text-center mb-4 relative">
+            The Development Team
+            <span class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-10 h-[3px] bg-[#8A2BE2] rounded-full"></span>
+          </h3>
+
+          <!-- Horizontal scrollable flex row on mobile, wraps symmetrically on desktops -->
+          <div class="w-full flex overflow-x-auto md:flex-wrap md:justify-center items-stretch gap-6 px-4 py-8 select-none scrollbar-thin scrollbar-purple" id="dev-wrapper">
+            
+            <!-- Member 1: Arjun Kumar -->
+            <div class="glass-card rounded-[14px] p-6 w-[200px] flex-shrink-0 flex flex-col items-center text-center hover:scale-[1.04] transition-transform duration-300">
+              <div class="w-[80px] h-[80px] rounded-full border-2 border-[#8A2BE2]/40 bg-gradient-to-tr from-[#1A004B] to-[#5B14B7] flex items-center justify-center shadow-md shadow-black/30 mb-4">
+                <span class="font-orbitron font-bold text-xl text-white">AK</span>
+              </div>
+              <h4 class="font-sans font-semibold text-sm text-white tracking-wide truncate w-full mb-1">Arjun Kumar</h4>
+              <span class="font-sans font-light text-[0.75rem] text-white/50 mb-3 truncate w-full block">Frontend Developer</span>
+              <span class="bg-[#8A2BE2]/15 border border-[#8A2BE2]/25 text-purple-300 text-[0.62rem] font-semibold tracking-wider rounded-md px-2 py-1 uppercase truncate w-full block">Core & Events</span>
+            </div>
+
+            <!-- Member 2: Priya Mehta -->
+            <div class="glass-card rounded-[14px] p-6 w-[200px] flex-shrink-0 flex flex-col items-center text-center hover:scale-[1.04] transition-transform duration-300">
+              <div class="w-[80px] h-[80px] rounded-full border-2 border-[#8A2BE2]/40 bg-gradient-to-tr from-[#1A004B] to-[#5B14B7] flex items-center justify-center shadow-md shadow-black/30 mb-4">
+                <span class="font-orbitron font-bold text-xl text-white">PM</span>
+              </div>
+              <h4 class="font-sans font-semibold text-sm text-white tracking-wide truncate w-full mb-1">Priya Mehta</h4>
+              <span class="font-sans font-light text-[0.75rem] text-white/50 mb-3 truncate w-full block">UI/UX Designer</span>
+              <span class="bg-[#8A2BE2]/15 border border-[#8A2BE2]/25 text-purple-300 text-[0.62rem] font-semibold tracking-wider rounded-md px-2 py-1 uppercase truncate w-full block">Design System</span>
+            </div>
+
+            <!-- Member 3: Rahul Sharma -->
+            <div class="glass-card rounded-[14px] p-6 w-[200px] flex-shrink-0 flex flex-col items-center text-center hover:scale-[1.04] transition-transform duration-300">
+              <div class="w-[80px] h-[80px] rounded-full border-2 border-[#8A2BE2]/40 bg-gradient-to-tr from-[#1A004B] to-[#5B14B7] flex items-center justify-center shadow-md shadow-black/30 mb-4">
+                <span class="font-orbitron font-bold text-xl text-white">RS</span>
+              </div>
+              <h4 class="font-sans font-semibold text-sm text-white tracking-wide truncate w-full mb-1">Rahul Sharma</h4>
+              <span class="font-sans font-light text-[0.75rem] text-white/50 mb-3 truncate w-full block">Backend Developer</span>
+              <span class="bg-[#8A2BE2]/15 border border-[#8A2BE2]/25 text-purple-300 text-[0.62rem] font-semibold tracking-wider rounded-md px-2 py-1 uppercase truncate w-full block">Transit & Gate</span>
+            </div>
+
+            <!-- Member 4: Anita Verma -->
+            <div class="glass-card rounded-[14px] p-6 w-[200px] flex-shrink-0 flex flex-col items-center text-center hover:scale-[1.04] transition-transform duration-300">
+              <div class="w-[80px] h-[80px] rounded-full border-2 border-[#8A2BE2]/40 bg-gradient-to-tr from-[#1A004B] to-[#5B14B7] flex items-center justify-center shadow-md shadow-black/30 mb-4">
+                <span class="font-orbitron font-bold text-xl text-white">AV</span>
+              </div>
+              <h4 class="font-sans font-semibold text-sm text-white tracking-wide truncate w-full mb-1">Anita Verma</h4>
+              <span class="font-sans font-light text-[0.75rem] text-white/50 mb-3 truncate w-full block">AI Engineer</span>
+              <span class="bg-[#8A2BE2]/15 border border-[#8A2BE2]/25 text-purple-300 text-[0.62rem] font-semibold tracking-wider rounded-md px-2 py-1 uppercase truncate w-full block">Concierge & Library</span>
+            </div>
+
+            <!-- Member 5: Vikram Joshi -->
+            <div class="glass-card rounded-[14px] p-6 w-[200px] flex-shrink-0 flex flex-col items-center text-center hover:scale-[1.04] transition-transform duration-300">
+              <div class="w-[80px] h-[80px] rounded-full border-2 border-[#8A2BE2]/40 bg-gradient-to-tr from-[#1A004B] to-[#5B14B7] flex items-center justify-center shadow-md shadow-black/30 mb-4">
+                <span class="font-orbitron font-bold text-xl text-white">VJ</span>
+              </div>
+              <h4 class="font-sans font-semibold text-sm text-white tracking-wide truncate w-full mb-1">Vikram Joshi</h4>
+              <span class="font-sans font-light text-[0.75rem] text-white/50 mb-3 truncate w-full block">Full Stack</span>
+              <span class="bg-[#8A2BE2]/15 border border-[#8A2BE2]/25 text-purple-300 text-[0.62rem] font-semibold tracking-wider rounded-md px-2 py-1 uppercase truncate w-full block">Canteen & Hostel</span>
+            </div>
+
+          </div>
+
+          <!-- Note text -->
+          <p class="font-sans font-light text-[0.72rem] text-white/35 italic mt-6 text-center select-none max-w-[500px]">
+            * Team images and profiles will be updated as the development team grows under the Student Partnership Program 2026.
+          </p>
+        </div>
+
+
+      </div>
+    </section>
+
+
+    <!-- SECTION 7 — FINAL CTA -->
+    <section class="w-full py-14 md:py-16 px-6 md:px-12 relative overflow-hidden z-10">
+      <div class="max-w-[950px] mx-auto text-center relative">
+        
+        <!-- Big full card glass call-to-action wrapper -->
+        <!-- Pulsing radial glow background logic implemented in script -->
+        <div id="cta-glow-card" class="glass-card rounded-[24px] p-12 md:p-20 relative overflow-hidden text-center shadow-2xl border border-white/10 transition-all duration-500">
+          
+          <h2 class="font-orbitron font-black text-3xl md:text-5xl text-white tracking-widest uppercase mb-4">
+            Your Campus Deserves Better.
+          </h2>
+          <p class="font-sans font-light text-white/55 text-sm md:text-base leading-relaxed max-w-[450px] mx-auto mb-10">
+            Let IRIS 365 handle the operations — while you focus on education.
+          </p>
+
+          <!-- Pair of buttons inline -->
+          <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+            <a href="index.html?demo=true" class="bg-gradient-to-r from-[#5B14B7] to-[#8A2BE2] hover:brightness-110 text-white font-semibold text-xs tracking-wider uppercase px-7 py-3.5 rounded-full transition-all duration-200 font-orbitron shadow-md shadow-purple-950/20 cursor-pointer decoration-none">
+              Request a Free Demo
+            </a>
+            <a href="index.html?demo=true" class="border border-purple-500/30 hover:bg-purple-500/10 text-white font-medium text-xs tracking-wider uppercase px-7 py-3.5 rounded-full transition-all duration-200 font-orbitron cursor-pointer decoration-none block">
+              Start 60-Day Free Pilot
+            </a>
+          </div>
+
+          <!-- Contact information details inline -->
+          <div class="flex flex-wrap items-center justify-center gap-2 md:gap-3 text-[0.72em] text-white/35 font-sans">
+            <span class="hover:text-white transition-colors">sintechnologies.in</span>
+            <span>•</span>
+            <span class="hover:text-white transition-colors">contact@sintechnologies.in</span>
+            <span>•</span>
+            <span class="hover:text-white transition-colors">Jodhpur, Rajasthan</span>
+            <span>•</span>
+            <span class="hover:text-white transition-colors">DPIIT Reg. Overseas Compliant</span>
+            <span>•</span>
+            <span class="hover:text-white transition-colors">ISO 9001:2015</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- THE EXACT COPY FOOTER FROM THE LANDING PAGE -->
+    <footer class="w-full bg-[#050010] border-t border-white/8 py-16 px-6 md:px-12 xl:px-20 relative z-10">
+      <div class="max-w-[1250px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 text-left">
+        
+        <!-- Left identity panel -->
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <img src="/dark_logo.jpeg" style="height: 36px; width: auto;" alt="IRIS 365 Logo" id="footer-logo" />
+            <span class="font-orbitron font-extrabold text-lg tracking-wider bg-gradient-to-r from-purple-400 via-white to-purple-300 bg-clip-text text-transparent italic drop-shadow-[0_2px_10px_rgba(138,43,226,0.3)]">
+              IRIS 365
+            </span>
+          </div>
+          <p class="font-sans font-light text-sm text-white/40 leading-relaxed max-w-[280px]">
+            One Ecosystem. Ten Modules. Endless Possibilities.
+          </p>
+          <p class="font-sans font-light text-xs text-white/35 mt-3">
+            © 2025 IRIS 365. All rights reserved.
+          </p>
+        </div>
+
+        <!-- Col 2: Quick links -->
+        <div class="flex flex-col gap-4">
+          <h4 class="font-orbitron font-semibold text-xs text-white uppercase tracking-widest">
+            Quick Links
+          </h4>
+          <div class="flex flex-col gap-2">
+            <a href="index.html#why-iris" class="font-sans font-light text-sm text-white/50 hover:text-white transition-colors duration-200 text-left cursor-pointer decoration-none block">Features</a>
+            <a href="index.html?modules=true" class="font-sans font-light text-sm text-white/50 hover:text-white transition-colors duration-200 text-left cursor-pointer decoration-none block">Modules</a>
+            <a href="about.html" class="font-sans font-light text-sm text-white hover:text-white transition-colors duration-200 text-left cursor-pointer decoration-none block">About</a>
+            <a href="index.html?contact=true" class="font-sans font-light text-sm text-white/50 hover:text-white transition-colors duration-200 text-left cursor-pointer decoration-none block">Contact</a>
+            <span onclick="alert('Privacy policy conforms to ISO-27001 campus safety certifications.')" class="font-sans font-light text-sm text-white/50 hover:text-white transition-colors duration-200 text-left cursor-pointer decoration-none block">Privacy Policy</span>
+          </div>
+        </div>
+
+        <!-- Col 3: Modules brief info -->
+        <div class="flex flex-col gap-4">
+          <h4 class="font-orbitron font-semibold text-xs text-white uppercase tracking-widest">
+            Ecosystem Core
+          </h4>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-2 font-sans font-light text-sm text-white/45">
+            <span class="hover:text-white transition-colors cursor-pointer">Campus Core</span>
+            <span class="hover:text-white transition-colors cursor-pointer">Library Plus</span>
+            <span class="hover:text-white transition-colors cursor-pointer">Aura Concierge</span>
+            <span class="hover:text-white transition-colors cursor-pointer">Iris Gate</span>
+            <span class="hover:text-white transition-colors cursor-pointer">FitZone</span>
+            <span class="hover:text-white transition-colors cursor-pointer">Dining/Canteen</span>
+            <span class="hover:text-white transition-colors cursor-pointer">Luxe Hostel</span>
+            <span class="hover:text-white transition-colors cursor-pointer">Director Board</span>
+          </div>
+        </div>
+
+        <!-- Col 4: Corporate & Credits -->
+        <div class="flex flex-col gap-4 text-left">
+          <h4 class="font-orbitron font-semibold text-xs text-white uppercase tracking-widest">
+            Corporate Partner
+          </h4>
+          <p class="font-sans font-light text-xs text-white/55 leading-relaxed">
+            Engineered under SPP 2026 by<br/>
+            <strong class="font-medium text-white">SIN Education and Technology Pvt. Ltd.</strong>
+          </p>
+          <div class="flex items-center gap-2 mt-2">
+            <span class="bg-[#8A2BE2]/10 border border-[#8A2BE2]/30 text-purple-200 text-[0.62rem] font-bold tracking-wider rounded px-2 py-0.5 uppercase">DPIIT Registered</span>
+            <span class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[0.62rem] font-bold tracking-wider rounded px-2 py-0.5 uppercase">ISO 9001:2015</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="max-w-[1200px] mx-auto border-t border-white/5 mt-10 pt-6 text-center select-none">
+        <p class="font-sans font-light text-[0.78rem] text-white/33">
+          Designed for institutions that move at the speed of tomorrow.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/about.ts"></script>
+  </body>
+</html>

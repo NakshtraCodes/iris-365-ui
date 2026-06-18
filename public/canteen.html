@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRIS Canteen Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;750;900&family=Inter:wght@300;450;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #000000;
+      --bg-pulse: #0D0020;
+      --accent-deep: #1A004B;
+      --accent-purple: #5B14B7;
+      --accent-electric: #8A2BE2;
+      --accent-indigo: #4B0082;
+      --accent-magenta: #5F00B3;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --color-green: #10B981;
+      --color-orange: #FF8C00;
+      --color-red: #E31837;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-purple) var(--bg-pulse);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-pulse);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--accent-indigo), var(--accent-electric));
+      border-radius: 3px;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at center, var(--bg-pulse) 0%, var(--bg-dark) 100%) no-repeat fixed;
+      color: #FFFFFF;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .orbitron { font-family: 'Orbitron', sans-serif; }
+    .glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 8px;
+    }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .text-center { text-align: center; }
+
+    /* LAYOUT SIZING */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56px;
+      z-index: 100;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #sidebar {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      width: 220px;
+      bottom: 0;
+      background: rgba(13, 0, 32, 0.95);
+      border-right: 1px solid rgba(75, 0, 130, 0.3);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.3s ease;
+      overflow-y: auto;
+    }
+    #main-content {
+      margin-left: 220px;
+      margin-top: 56px;
+      padding: 28px 32px;
+      flex: 1;
+      transition: margin-left 0.3s ease;
+    }
+
+    /* COLLAPSE STATES */
+    body.collapsed-sidebar #sidebar { width: 64px; }
+    body.collapsed-sidebar #main-content { margin-left: 64px; }
+    body.collapsed-sidebar .nav-label, 
+    body.collapsed-sidebar #sidebar-badge .text-container,
+    body.collapsed-sidebar #user-row .u-info { display: none; }
+    body.collapsed-sidebar #sidebar-badge,
+    body.collapsed-sidebar #user-row { justify-content: center; padding: 10px 0; }
+
+    /* BUTTONS / INPUTS */
+    .btn-gradient {
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
+      border: none;
+      color: white;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+      border-radius: 6px;
+    }
+    .btn-gradient:hover { opacity: 0.9; }
+    .input-glass {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: white;
+      border-radius: 6px;
+      padding: 8px 12px;
+      outline: none;
+    }
+    .input-glass:focus {
+      border-color: var(--accent-electric);
+    }
+
+    /* TOP NAVBAR */
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--accent-electric);
+      font-size: 20px;
+      cursor: pointer;
+      margin-right: 12px;
+    }
+    .search-container { position: relative; }
+    .search-container input { width: 320px; padding-left: 32px; font-size: 0.85rem; }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); opacity: 0.5; }
+    .nav-actions { gap: 16px; }
+    .cart-btn, .bell-btn {
+      background: none;
+      border: none;
+      color: var(--accent-electric);
+      font-size: 20px;
+      cursor: pointer;
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      background: var(--color-red);
+      color: white;
+      font-size: 10px;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    /* SIDEBAR NAV */
+    #sidebar-badge { padding: 16px; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .nav-list { display: flex; flex-direction: column; list-style: none; padding: 12px 0; flex: 1; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 18px;
+      color: #FFFFFF;
+      text-decoration: none;
+      cursor: pointer;
+      gap: 12px;
+      border-left: 3px solid transparent;
+      transition: all 0.25s ease;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.05); }
+    .nav-item.active {
+      background: rgba(75, 0, 130, 0.35);
+      border-left-color: var(--accent-magenta);
+    }
+    .nav-item.active svg { color: var(--accent-electric); }
+    .sidebar-collapse-btn {
+      padding: 12px 18px;
+      border: none;
+      background: none;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    #user-row {
+      padding: 16px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      gap: 12px;
+    }
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+    }
+    .pill {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+
+    /* MODULE VIEWS */
+    .module-tab { display: none; }
+    .module-tab.active { display: block; }
+    .page-header { margin-bottom: 24px; }
+    .page-title { font-size: 1.6rem; letter-spacing: 0.05em; font-weight: 750; }
+    .page-subtitle { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+    /* STAT CARDS & LAYOUTS */
+    .stats-row { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { padding: 18px; position: relative; }
+    .stat-icon { position: absolute; right: 18px; top: 18px; color: var(--accent-electric); }
+    .stat-value { font-size: 1.8rem; margin: 10px 0 4px; }
+    .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+    .trend { color: var(--color-green); font-size: 11px; margin-left: 4px; }
+
+    .grid-two-col { grid-template-columns: 1.5fr 1fr; gap: 24px; margin-bottom: 24px; }
+    @media (max-width: 1024px) {
+      .grid-two-col { grid-template-columns: 1fr; }
+    }
+    .panel-card { padding: 18px; height: 100%; }
+    .panel-card h3 { font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; margin-bottom: 16px; }
+
+    /* TABLES */
+    .custom-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
+    .custom-table th, .custom-table td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .custom-table th { color: rgba(255,255,255,0.5); font-weight: normal; }
+
+    .status-pill { padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; }
+    .status-delivered { background: rgba(16, 185, 129, 0.2); border: 1px solid var(--color-green); color: var(--color-green); }
+    .status-preparing { background: rgba(255, 140, 0, 0.2); border: 1px solid var(--color-orange); color: var(--color-orange); }
+    .status-cancelled { background: rgba(227, 24, 55, 0.2); border: 1px solid var(--color-red); color: var(--color-red); }
+    .status-pending { background: rgba(138, 43, 226, 0.2); border: 1px solid var(--accent-electric); color: var(--accent-electric); }
+
+    /* LOW STOCK ALERT BANNER */
+    .alert-banner { display: flex; align-items: center; border-left: 4px solid var(--color-red); padding: 12px 16px; gap: 16px; margin-bottom: 24px; }
+    .alert-banner h4 { font-size: 0.85rem; color: var(--color-red); font-weight: bold; }
+    .stock-chip { padding: 4px 10px; background: rgba(227, 24, 55, 0.15); border: 1px solid rgba(227,24,55,0.3); border-radius: 4px; font-size: 0.75rem; color: white; }
+
+    /* CART & PREFILLS */
+    .cart-grid { grid-template-columns: 1.5fr 1fr; gap: 24px; }
+    @media (max-width: 900px) { .cart-grid { grid-template-columns: 1fr; } }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .qty-ctrl { display: flex; gap: 8px; align-items: center; }
+    .btn-qty { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: white; cursor: pointer; border-radius: 50%; }
+    .btn-qty:hover { background: var(--accent-electric); }
+    .remove-item { background: none; border: none; color: rgba(255,255,255,0.4); cursor: pointer; margin-left: 12px; }
+    .remove-item:hover { color: var(--color-red); }
+
+    .summary-card { padding: 20px; height: fit-content; position: sticky; top: 80px; }
+    .summary-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+    .summary-total { border-top: 1px dashed rgba(255,255,255,0.15); margin-top: 12px; padding-top: 12px; font-size: 1.2rem; font-weight: bold; }
+    .radio-card { display: flex; align-items: center; padding: 12px; border-radius: 6px; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1); margin-top: 10px; gap: 10px; }
+    .radio-card.active { border-color: var(--accent-electric); background: rgba(138,43,226,0.1); box-shadow: 0 0 10px rgba(138,43,226,0.2); }
+
+    /* MENU STYLE */
+    .tabs-row-filter { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 20px; }
+    .tab-filter { padding: 8px 16px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; background: transparent; color: white; white-space: nowrap; font-size: 0.8rem; }
+    .tab-filter.active { background: var(--accent-indigo); border-color: var(--accent-purple); }
+    .search-sort-row { display: flex; justify-content: space-between; margin-bottom: 20px; gap: 12px; }
+    .menu-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .menu-card { display: flex; flex-direction: column; overflow: hidden; }
+    .card-banner { height: 60px; display: flex; align-items: center; justify-content: center; font-size: 2rem; position: relative; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+    .item-title { font-size: 0.95rem; font-weight: 700; color: white; }
+    .item-desc { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin: 6px 0; min-height: 38px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .item-price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .item-price { font-size: 1.1rem; font-weight: bold; color: var(--accent-electric); }
+    .btn-add-item { padding: 4px 10px; border-radius: 4px; border: none; color: white; font-size: 0.75rem; cursor: pointer; font-weight: bold; background: linear-gradient(135deg, var(--accent-indigo), var(--accent-magenta)); }
+    .item-star { font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+    .card-status { position: absolute; top: 10px; right: 10px; font-size: 8px; padding: 2px 6px; background: rgba(0,0,0,0.6); border-radius: 3px; }
+
+    /* CHARTS CSS ONLIES */
+    .progress-rings-row { display: flex; justify-content: space-around; padding: 12px 0; gap: 16px; }
+    .progress-ring-container { display: flex; flex-direction: column; align-items: center; font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+    .ring-wrapper { position: relative; width: 80px; height: 80px; margin-bottom: 8px; }
+    .ring-svg { transform: rotate(-90deg); width: 80px; height: 80px; }
+    .ring-under { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 6; }
+    .ring-active { fill: none; stroke: var(--accent-electric); stroke-width: 6; stroke-dasharray: 220; stroke-dashoffset: 60; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+    .ring-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 0.95rem; font-weight: bold; color: white; }
+
+    .spending-bars { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    .spend-bar-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; }
+    .bar-outer { background: rgba(255,255,255,0.1); border-radius: 4px; height: 10px; flex: 1; margin: 0 16px; overflow: hidden; }
+    .bar-inner { height: 100%; border-radius: 4px; }
+
+    .stacked-chart { display: flex; align-items: flex-end; justify-content: space-around; height: 180px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-top: 20px; }
+    .bar-column { display: flex; flex-direction: column; align-items: center; width: 32px; gap: 4px; }
+    .bar-segment { width: 14px; border-radius: 2px; }
+    .chart-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); margin-top: 6px; }
+
+    /* SUCCESS MODAL */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; }
+    .modal { padding: 32px; max-width: 400px; width: 90%; text-align: center; }
+    .modal-tick-svg { width: 56px; height: 56px; display: block; margin: 0 auto 16px; stroke: var(--color-green); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .modal h2 { font-size: 1.2rem; margin-bottom: 8px; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 20px; justify-content: center; }
+
+    /* QR PAY & WALLET */
+    .wallet-card { padding: 24px; background: linear-gradient(135deg, var(--accent-deep), var(--accent-indigo)); border-radius: 12px; position: relative; overflow: hidden; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.1); }
+    .qr-left { flex-direction: column; align-items: center; padding: 24px; text-align: center; height: 100%; }
+    .qr-svg { background: white; padding: 10px; border-radius: 8px; width: 160px; height: 160px; margin-bottom: 14px; }
+
+    /* MEAL PLAN CALENDAR */
+    .calendar-grid { grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; font-size: 0.75rem; margin-top: 14px; }
+    .cal-cell { padding: 10px 4px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05); }
+
+    /* FEEDBACK RATING STARS */
+    .stars-row { display: flex; gap: 4px; cursor: pointer; font-size: 1.4rem; color: rgba(255,255,255,0.25); }
+    .stars-row span:hover { transform: scale(1.2); color: #FBBF24; }
+    .stars-row span { transition: transform 0.2s, color 0.2s; }
+    .stars-row.active span { color: #FBBF24; }
+
+    /* ADMIN PANEL SUBTABS */
+    .admin-warning { border-left: 4px solid var(--color-orange); padding: 12px 16px; color: var(--color-orange); margin-bottom: 20px; font-size: 0.85rem; }
+    .admin-subtabs { display: flex; gap: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px; }
+    .admin-subtab { padding: 8px 12px; cursor: pointer; color: rgba(255,255,255,0.5); border-bottom: 2px solid transparent; }
+    .admin-subtab.active { color: white; border-bottom-color: var(--accent-electric); }
+    .admin-sub-panel { display: none; }
+    .admin-sub-panel.active { display: block; }
+
+    .pie-approx { width: 140px; height: 140px; border-radius: 50%; background: conic-gradient(var(--accent-indigo) 0% 28%, var(--accent-purple) 28% 66%, var(--accent-electric) 66% 86%, var(--accent-magenta) 86% 100%); margin-bottom: 12px; }
+
+    /* UTILITY */
+    .btn-ghost { background: transparent; border: 1px solid rgba(255,255,255,0.15); color: white; padding: 6px 12px; border-radius: 4px; font-size: 0.75rem; cursor: pointer; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.06); }
+    .grid-3-col { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mt-4 { margin-top: 16px; }
+    .mr-2 { margin-right: 8px; }
+    .p-2 { padding: 8px; }
+    .chip-container { display: flex; flex-wrap: wrap; gap: 6px; }
+    .gap-4 { gap: 16px; }
+    .gap-2 { gap: 8px; }
+
+    /* LIGHT MODE HIGH-FIDELITY OVERRIDES */
+    .theme-light {
+      --bg-dark: #f8fafc;
+      --bg-pulse: #f1f5f9;
+      --accent-deep: #e2e8f0;
+      --accent-purple: #7026df;
+      --accent-electric: #8b5cf6;
+      --accent-indigo: #6d28d9;
+      --accent-magenta: #7c3aed;
+      --glass-bg: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(138, 43, 226, 0.15);
+      --color-green: #15803d;
+      --color-orange: #ea580c;
+      --color-red: #b91c1c;
+    }
+    body.theme-light {
+      background: radial-gradient(circle at center, #edf2f7 0%, #f7fafc 100%) no-repeat fixed;
+      color: #1e293b;
+    }
+    body.theme-light .orbitron {
+      color: #0f172a !important;
+    }
+    body.theme-light #nav-brand span {
+      color: #0f172a !important;
+    }
+    body.theme-light #sidebar {
+      background: rgba(248, 250, 252, 0.95);
+      border-right: 1px solid rgba(138, 43, 226, 0.15);
+    }
+    body.theme-light .nav-item {
+      color: #334155;
+    }
+    body.theme-light .nav-item:hover {
+      background: rgba(138, 43, 226, 0.08);
+      color: #7c3aed;
+    }
+    body.theme-light .nav-item.active {
+      background: rgba(138, 43, 226, 0.1);
+      color: #7c3aed;
+      border-left-color: #7c3aed;
+    }
+    body.theme-light .nav-item.active svg {
+      color: #7c3aed;
+    }
+    body.theme-light .page-title,
+    body.theme-light h3,
+    body.theme-light h4,
+    body.theme-light h5 {
+      color: #0f172a;
+    }
+    body.theme-light .page-subtitle,
+    body.theme-light .stat-label {
+      color: #475569;
+    }
+    body.theme-light .custom-table th {
+      color: #475569;
+    }
+    body.theme-light .custom-table td {
+      color: #1e293b;
+    }
+    body.theme-light .custom-table th,
+    body.theme-light .custom-table td {
+      border-bottom: 1px solid rgba(138, 43, 226, 0.1);
+    }
+    body.theme-light .input-glass {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(138, 43, 226, 0.2);
+      color: #0f172a;
+    }
+    body.theme-light .input-glass:focus {
+      border-color: #8b5cf6;
+    }
+    body.theme-light .glass {
+      background: white;
+      border-color: rgba(138, 43, 226, 0.12);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    }
+    body.theme-light #sidebar-badge,
+    body.theme-light #user-row {
+      border-color: rgba(138, 43, 226, 0.1);
+    }
+    body.theme-light .btn-ghost {
+      color: #4b5563;
+      border-color: rgba(138, 43, 226, 0.2);
+    }
+    body.theme-light .btn-ghost:hover {
+      background: rgba(138, 43, 226, 0.05);
+      color: #0f172a;
+    }
+    body.theme-light .sidebar-collapse-btn {
+      color: #64748b;
+    }
+    body.theme-light .stat-card {
+      background: white;
+    }
+    body.theme-light .panel-card {
+      background: white;
+    }
+    body.theme-light .item-card {
+      background: white;
+    }
+    body.theme-light .ledger-box {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    body.theme-light .menu-cart-pnl {
+      background: white !important;
+      border-left: 1px solid rgba(138, 43, 226, 0.15) !important;
+    }
+    body.theme-light .order-sum-box {
+      background: #f8fafc !important;
+    }
+    body.theme-light .cart-item-row {
+      border-bottom: 1px solid rgba(138, 43, 226, 0.08) !important;
+    }
+    body.theme-light .cart-empty h5,
+    body.theme-light .cart-empty p {
+      color: #475569 !important;
+    }
+    body.theme-light .cal-cell {
+      border: 1px solid rgba(138, 43, 226, 0.1);
+      background: #f8fafc;
+    }
+    body.theme-light select,
+    body.theme-light option {
+      background: white !important;
+      color: #0f172a !important;
+    }
+
+    /* CRITICAL LIGHT MODE ENHANCEMENTS FOR CONTRAST */
+    body.theme-light {
+      --glass-bg: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(138, 43, 226, 0.2);
+    }
+    body.theme-light .tab-filter {
+      background: #ffffff !important;
+      color: #334155 !important;
+      border: 1px solid rgba(138, 43, 226, 0.25) !important;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    body.theme-light .tab-filter:hover {
+      background: #f1f5f9 !important;
+      color: #7c3aed !important;
+    }
+    body.theme-light .tab-filter.active {
+      background: var(--accent-indigo) !important;
+      color: #ffffff !important;
+      border-color: var(--accent-magenta) !important;
+      box-shadow: 0 2px 6px rgba(109, 40, 217, 0.2);
+    }
+    body.theme-light .btn-qty {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border: 1px solid rgba(138, 43, 226, 0.2) !important;
+      color: #0f172a !important;
+    }
+    body.theme-light .btn-qty:hover {
+      background: rgba(138, 43, 226, 0.1) !important;
+    }
+    body.theme-light .remove-item {
+      color: #dc2626 !important;
+    }
+    body.theme-light .remove-item:hover {
+      color: #ef4444 !important;
+    }
+    body.theme-light .cart-item h5,
+    body.theme-light .cart-item span {
+      color: #1e293b !important;
+    }
+    body.theme-light .summary-row,
+    body.theme-light .summary-row span,
+    body.theme-light .summary-total,
+    body.theme-light .summary-total span {
+      color: #0f172a !important;
+    }
+    body.theme-light .summary-total {
+      border-top-color: rgba(138, 43, 226, 0.2) !important;
+    }
+    body.theme-light [style*="border-left"] {
+      border-left-color: rgba(138, 43, 226, 0.2) !important;
+    }
+    body.theme-light [style*="border-bottom"] {
+      border-bottom-color: rgba(138, 43, 226, 0.15) !important;
+    }
+    body.theme-light [style*="color:rgba(255,255,255"],
+    body.theme-light [style*="color: rgba(255,255,255"],
+    body.theme-light [style*="color:rgba(255, 255, 255"],
+    body.theme-light [style*="color: rgba(255, 255, 255"] {
+      color: #475569 !important;
+    }
+    body.theme-light [style*="color:rgba(255,255,255,0.4)"],
+    body.theme-light [style*="color: rgba(255,255,255,0.4)"] {
+      color: #475569 !important;
+    }
+    body.theme-light [style*="color:rgba(255,255,255,0.5)"],
+    body.theme-light [style*="color: rgba(255,255,255,0.5)"] {
+      color: #334155 !important;
+    }
+    body.theme-light [style*="color:rgba(255,255,255,0.6)"],
+    body.theme-light [style*="color: rgba(255,255,255,0.6)"] {
+      color: #1e293b !important;
+    }
+    body.theme-light .radio-card {
+      background: #ffffff !important;
+      border: 1px solid rgba(138, 43, 226, 0.2) !important;
+      color: #1e293b !important;
+    }
+    body.theme-light .radio-card.active {
+      border-color: #7c3aed !important;
+      background: rgba(138, 43, 226, 0.05) !important;
+    }
+    body.theme-light .radio-card span {
+      color: #0f172a !important;
+    }
+    body.theme-light #cart-empty-state p {
+      color: #64748b !important;
+    }
+    body.theme-light .admin-subtab {
+      color: #64748b !important;
+    }
+    body.theme-light .admin-subtab.active {
+      color: #7c3aed !important;
+      border-bottom-color: #7c3aed !important;
+    }
+    body.theme-light .stars-row {
+      color: #cbd5e1 !important;
+    }
+    body.theme-light .stars-row .star.active {
+      color: #eab308 !important;
+    }
+    /* Menu item card enhancements for light theme contrast */
+    body.theme-light .item-title {
+      color: #0f172a !important;
+    }
+    body.theme-light .item-desc {
+      color: #475569 !important;
+    }
+    body.theme-light .item-star {
+      color: #475569 !important;
+    }
+    body.theme-light .menu-card {
+      background: #ffffff !important;
+      border: 1px solid rgba(138, 43, 226, 0.15) !important;
+      box-shadow: 0 4px 12px rgba(138, 43, 226, 0.05) !important;
+    }
+    body.theme-light .menu-card div {
+      color: #334155 !important;
+    }
+    body.theme-light .menu-card .item-price {
+      color: #7c3aed !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ZONE 1 — TOP NAVBAR -->
+  <header id="navbar" class="glass">
+    <div class="flex items-center">
+      <button class="back-btn" onclick="goToSystemBack()">←</button>
+      <div id="nav-brand" class="flex items-center gap-2">
+        <svg style="height:28px; width:auto; fill:var(--accent-electric);" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="40" stroke="var(--accent-electric)" stroke-width="6" fill="none"/>
+          <path d="M50 20 L25 50 L50 80 L75 50 Z" stroke="white" stroke-width="4" fill="none"/>
+        </svg>
+        <span class="orbitron" style="font-weight:700; font-size:1.1rem; letter-spacing:0.1em; color:#FFFFFF;">IRIS CANTEEN</span>
+      </div>
+    </div>
+    <div class="search-container">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="input-glass" placeholder="Search menu, items..." onkeyup="searchMenuItems(this.value)">
+    </div>
+    <div class="flex items-center nav-actions">
+      <button class="cart-btn" onclick="switchTab('order-food')">🛒 <span class="badge" id="cart-badge-count">3</span></button>
+      <button class="bell-btn" onclick="alert('System Notifications: Kitchen line optimal. Order #ORD002 ready.')">🔔 <span class="badge">2</span></button>
+      <div class="avatar-circle" style="width:32px; height:32px; font-size: 0.85rem;" onclick="switchTab('qr')">SJ</div>
+    </div>
+  </header>
+
+  <!-- ZONE 2 — LEFT SIDEBAR -->
+  <aside id="sidebar">
+    <div id="sidebar-badge" class="flex items-center">
+      <div class="avatar-circle" style="background:#4B0082; flex-shrink:0;">🍲</div>
+      <div class="text-container">
+        <h4 class="orbitron" style="font-size:0.85rem; color:#5F00B3; font-weight:700;">IRIS Canteen</h4>
+        <span style="font-size:0.6rem; color:rgba(255,255,255,0.5); font-weight:300;">FOOD MANAGEMENT</span>
+      </div>
+    </div>
+    
+    <nav class="nav-list">
+      <a class="nav-item active" id="canteen-nav-dashboard" onclick="navSwitch(this, 'dashboard')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a class="nav-item" id="canteen-nav-menu" onclick="navSwitch(this, 'menu')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span class="nav-label">Menu</span>
+      </a>
+      <a class="nav-item" id="canteen-nav-order-food" onclick="navSwitch(this, 'order-food')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="nav-label">Order Food</span>
+      </a>
+      <a class="nav-item" onclick="navSwitch(this, 'my-orders')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        <span class="nav-label">My Orders</span>
+      </a>
+      <a class="nav-item" onclick="navSwitch(this, 'qr')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM17 17h2v2h-2zM15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"/></svg>
+        <span class="nav-label">QR Pay</span>
+      </a>
+      <a class="nav-item" onclick="navSwitch(this, 'meal-plan')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="nav-label">Meal Plan</span>
+      </a>
+      <a class="nav-item" onclick="navSwitch(this, 'wallet')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 12c-2 0-3-1-3-3s1-3 3-3V4M12 20v-4c2 0 3-1 3-3s-1-3-3-3"/></svg>
+        <span class="nav-label">Wallet</span>
+      </a>
+      <a class="nav-item" onclick="navSwitch(this, 'nutrition')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <span class="nav-label">Nutrition</span>
+      </a>
+      <a class="nav-item" onclick="navSwitch(this, 'feedback')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="nav-label">Feedback</span>
+      </a>
+      <a class="nav-item" id="canteen-nav-admin" onclick="navSwitch(this, 'admin')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="nav-label">Admin Panel</span>
+      </a>
+    </nav>
+
+    <button class="sidebar-collapse-btn" onclick="toggleSidebar()">← Collapse Sidebar</button>
+    <div id="user-row" class="flex items-center">
+      <div class="avatar-circle" style="flex-shrink:0;">SJ</div>
+      <div class="u-info">
+        <h5 style="font-size:0.8rem; font-weight:600;">Shreyanshi Jangid</h5>
+        <span class="pill" style="background:var(--accent-purple); color:white; font-size:9px;">Student</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ZONE 3 — MAIN CONTENT AREA -->
+  <main id="main-content">
+
+    <!-- SECTION 1: HOME / DASHBOARD -->
+    <section id="dashboard" class="module-tab active">
+      <div class="page-header">
+        <h2 class="page-title orbitron">Canteen Dashboard</h2>
+        <p class="page-subtitle" id="dashboard-date">Today's canteen overview — June 9, 2026</p>
+      </div>
+
+      <!-- Top Stats Row -->
+      <div class="stats-row grid">
+        <div class="stat-card glass">
+          <span class="stat-icon" style="color:var(--accent-indigo);">🛍️</span>
+          <div class="stat-label">Today's Orders</div>
+          <div class="stat-value orbitron">847</div>
+          <span style="font-size:10px; color:rgba(255,255,255,0.4)">Full system capacity</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-icon" style="color:var(--accent-purple)">₹</span>
+          <div class="stat-label">Revenue Today</div>
+          <div class="stat-value orbitron">₹24,350</div>
+          <span class="trend">+12% ↑</span> <span style="font-size:10px; color:rgba(255,255,255,0.4)">from yesterday</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-icon" style="color:var(--accent-electric)">🍔</span>
+          <div class="stat-label">Items Available</div>
+          <div class="stat-value orbitron">64</div>
+          <span style="font-size:10px; color:rgba(255,255,255,0.4)">Active kitchen catalog</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-icon" style="color:var(--accent-electric)">👛</span>
+          <div class="stat-label">Wallet Balance</div>
+          <div class="stat-value orbitron" id="top-wallet-balance">₹450</div>
+          <span style="font-size:10px; color:rgba(255,255,255,0.4)">IRIS linked core</span>
+        </div>
+      </div>
+
+      <!-- Today's Meal Schedule + Quick Stats Circular progress rings -->
+      <div class="grid-two-col grid">
+        <div class="panel-card glass">
+          <h3>Today's Meals</h3>
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Meal</th>
+                <th>Time Range</th>
+                <th>Core Menu</th>
+                <th style="text-align:right">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:600">Breakfast</td>
+                <td>8:00 AM – 10:00 AM</td>
+                <td>Aloo Paratha, Tea, Curd</td>
+                <td style="text-align:right"><span class="status-pill status-delivered">OPEN</span></td>
+              </tr>
+              <tr>
+                <td style="font-weight:600">Lunch</td>
+                <td>12:30 PM – 2:30 PM</td>
+                <td>Dal, Rice, Roti, Sabzi</td>
+                <td style="text-align:right"><span class="status-pill status-preparing">UPCOMING</span></td>
+              </tr>
+              <tr>
+                <td style="font-weight:600">Dinner</td>
+                <td>7:30 PM – 9:00 PM</td>
+                <td>Paneer, Rice, Salad</td>
+                <td style="text-align:right"><span class="status-pill status-preparing">UPCOMING</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-card glass">
+          <h3>Quick Stats</h3>
+          <div class="progress-rings-row">
+            <div class="progress-ring-container">
+              <div class="ring-wrapper">
+                <svg class="ring-svg">
+                  <circle class="ring-under" cx="40" cy="40" r="35"/>
+                  <circle class="ring-active" cx="40" cy="40" r="35" style="stroke-dashoffset:48; stroke:var(--accent-electric);"/>
+                </svg>
+                <div class="ring-text orbitron">78%</div>
+              </div>
+              <span>Menu Rate</span>
+            </div>
+            <div class="progress-ring-container">
+              <div class="ring-wrapper">
+                <svg class="ring-svg">
+                  <circle class="ring-under" cx="40" cy="40" r="35"/>
+                  <circle class="ring-active" cx="40" cy="40" r="35" style="stroke-dashoffset:13; stroke:var(--color-green);"/>
+                </svg>
+                <div class="ring-text orbitron">94%</div>
+              </div>
+              <span>Fulfilled</span>
+            </div>
+            <div class="progress-ring-container">
+              <div class="ring-wrapper">
+                <svg class="ring-svg">
+                  <circle class="ring-under" cx="40" cy="40" r="35"/>
+                  <circle class="ring-active" cx="40" cy="40" r="35" style="stroke-dashoffset:35; stroke:var(--color-orange);"/>
+                </svg>
+                <div class="ring-text orbitron">4.2</div>
+              </div>
+              <span>Rating</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders Table -->
+      <div class="panel-card glass mb-4">
+        <div class="flex justify-between items-center" style="margin-bottom:12px;">
+          <h3 style="border:none; margin:0; padding:0;">Recent Orders</h3>
+          <button class="btn-ghost" onclick="switchTab('my-orders')">View All</button>
+        </div>
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Item Requested</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="orbitron">#ORD001</td>
+              <td>Masala Dosa + Tea</td>
+              <td>₹65</td>
+              <td><span class="status-pill status-delivered">Delivered</span></td>
+              <td>9:15 AM</td>
+            </tr>
+            <tr>
+              <td class="orbitron">#ORD002</td>
+              <td>Veg Burger + Juice</td>
+              <td>₹85</td>
+              <td><span class="status-pill status-preparing">Preparing</span></td>
+              <td>9:32 AM</td>
+            </tr>
+            <tr>
+              <td class="orbitron">#ORD003</td>
+              <td>Paneer Roll</td>
+              <td>₹55</td>
+              <td><span class="status-pill status-delivered">Delivered</span></td>
+              <td>9:48 AM</td>
+            </tr>
+            <tr>
+              <td class="orbitron">#ORD004</td>
+              <td>Cold Coffee</td>
+              <td>₹45</td>
+              <td><span class="status-pill status-delivered">Delivered</span></td>
+              <td>10:05 AM</td>
+            </tr>
+            <tr>
+              <td class="orbitron">#ORD005</td>
+              <td>Pasta + Cold Drink</td>
+              <td>₹90</td>
+              <td><span class="status-pill status-cancelled">Cancelled</span></td>
+              <td>10:22 AM</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Low Stock Alert Banner -->
+      <div class="alert-banner glass">
+        <h4>⚠️ Low Stock Alert</h4>
+        <div class="chip-container">
+          <span class="stock-chip">Paneer (2 kg left)</span>
+          <span class="stock-chip">Cold Drinks (8 units)</span>
+          <span class="stock-chip">Bread (1 loaf)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MENU -->
+    <section id="menu" class="module-tab">
+      <div class="page-header">
+        <h2 class="page-title orbitron">Today's Menu</h2>
+        <p class="page-subtitle">Browse all available items across categories.</p>
+      </div>
+
+      <div class="tabs-row-filter">
+        <button class="tab-filter active" onclick="filterMenu('All', this)">All</button>
+        <button class="tab-filter" onclick="filterMenu('Breakfast', this)">Breakfast</button>
+        <button class="tab-filter" onclick="filterMenu('Lunch', this)">Lunch</button>
+        <button class="tab-filter" onclick="filterMenu('Snacks', this)">Snacks</button>
+        <button class="tab-filter" onclick="filterMenu('Beverages', this)">Beverages</button>
+        <button class="tab-filter" onclick="filterMenu('Specials', this)">Specials</button>
+      </div>
+
+      <div class="search-sort-row">
+        <input type="text" class="input-glass" placeholder="Search menu item..." style="width:260px;" onkeyup="searchMenuItems(this.value)">
+        <select class="input-glass" style="cursor:pointer;" onchange="sortMenuItems(this.value)">
+          <option value="popular">Sort by: Popular</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="menu-grid grid" id="menu-items-container">
+        <!-- Rendered via JS dynamically for modularity & token safety -->
+      </div>
+    </section>
+
+    <!-- SECTION 3: ORDER FOOD -->
+    <section id="order-food" class="module-tab">
+      <div class="page-header">
+        <h2 class="page-title orbitron">Order Food</h2>
+      </div>
+
+      <div class="cart-grid grid">
+        <div class="panel-card glass">
+          <h3 style="margin-bottom:0;">Your Cart</h3>
+          <div id="cart-empty-state" style="display:none; text-align:center; padding: 40px 0;">
+            <svg style="width: 50px; height: 50px; fill:var(--accent-electric); opacity:0.4; margin-bottom:12px;" viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            <p style="color:rgba(255,255,255,0.4)">Your cart is currently empty</p>
+            <button class="btn-ghost mt-4" onclick="switchTab('menu')">Browse Menu</button>
+          </div>
+          <div id="cart-items-wrapper">
+            <!-- Quantity managed items rows -->
+          </div>
+
+          <div class="mt-4">
+            <h4 style="font-size:0.85rem; margin-bottom:8px;">Order Type</h4>
+            <div class="flex gap-2">
+              <button class="btn-gradient p-2" id="order-type-dine" style="flex:1;" onclick="setOrderType('dine')">🏪 Dine In</button>
+              <button class="btn-ghost p-2" id="order-type-take" style="flex:1;" onclick="setOrderType('take')">📦 Take Away</button>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label style="font-size:0.85rem; display:block; margin-bottom:6px;">Special Instructions</label>
+            <textarea class="input-glass" id="cart-notes" style="width:100%; height:70px; resize:none;" placeholder="Any special requests (e.g. non-spicy, extra napkin)..."></textarea>
+          </div>
+        </div>
+
+        <div class="panel-card glass summary-card">
+          <h3>Order Summary</h3>
+          <div id="summary-line-items">
+            <!-- JS updates -->
+          </div>
+          <div class="summary-total summary-row">
+            <span>TOTAL</span>
+            <span id="summary-grand-total" style="color:var(--accent-electric);">₹169</span>
+          </div>
+
+          <div class="mt-4">
+            <h4 style="font-size:0.85rem; margin-bottom:6px;">Payment Method</h4>
+            <div class="radio-card active" onclick="setPaymentMethod('wallet', this)">
+              <span>💳</span>
+              <div>
+                <div style="font-size:12px; font-weight:600;">IRIS Wallet</div>
+                <div style="font-size:10px; opacity:0.6;">Balance Available: ₹450</div>
+              </div>
+            </div>
+            <div class="radio-card" onclick="setPaymentMethod('upi', this)">
+              <span>📱</span>
+              <div>
+                <div style="font-size:12px; font-weight:600;">UPI ID Pay</div>
+                <div style="font-size:10px; opacity:0.6;">Pay via UPI Code</div>
+              </div>
+            </div>
+            <div class="radio-card" onclick="setPaymentMethod('card', this)">
+              <span>🏧</span>
+              <div>
+                <div style="font-size:12px; font-weight:600;">Credit / Debit Card</div>
+                <div style="font-size:10px; opacity:0.6;">IRIS integrated gateways</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4" style="font-size: 0.8rem; opacity: 0.6; text-align: center;">
+            ⏱ Estimated Kitchen preparation: 15–20 mins
+          </div>
+
+          <button class="btn-gradient mt-4" style="width:100%; padding:12px;" onclick="placeCanteenOrder()">Place Order</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MY ORDERS -->
+    <section id="my-orders" class="module-tab">
+      <div class="page-header">
+        <h2 class="page-title orbitron">My Orders</h2>
+      </div>
+
+      <div class="tabs-row-filter">
+        <button class="tab-filter active">All</button>
+        <button class="tab-filter">Today</button>
+        <button class="tab-filter">This Week</button>
+        <button class="tab-filter">Completed</button>
+        <button class="tab-filter">Cancelled</button>
+      </div>
+
+      <div id="orders-list-container" class="flex" style="flex-direction:column; gap:12px;">
+        <!-- Rendered via loop-data of 5 items in JS script below -->
+      </div>
+
+      <div class="panel-card glass mt-4" style="display:flex; justify-content:space-around; align-items:center; padding:16px;">
+        <div>Total Orders: <strong style="color:var(--accent-electric)">24</strong></div>
+        <div style="border-left:1px solid rgba(255,255,255,0.1); padding-left:24px;">Total Spent: <strong style="color:var(--accent-electric)">₹1,840</strong></div>
+        <div style="border-left:1px solid rgba(255,255,255,0.1); padding-left:24px;">Favourite Option: <strong style="color:var(--accent-electric)">Cold Coffee ☕</strong></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: QR PAY -->
+    <section id="qr" class="module-tab">
+      <div class="page-header">
+        <h2 class="page-title orbitron">QR Pay</h2>
+        <p class="page-subtitle">Scan to pay instantly at the counter.</p>
+      </div>
+
+      <div class="grid-two-col grid">
+        <div class="panel-card glass qr-left flex">
+          <svg class="qr-svg font-mono text-center" viewBox="0 0 100 100">
+            <!-- Decorative SVG QR box -->
+            <rect x="10" y="10" width="20" height="20" fill="black" />
+            <rect x="70" y="10" width="20" height="20" fill="black" />
+            <rect x="10" y="70" width="20" height="20" fill="black" />
+            <rect x="14" y="14" width="12" height="12" fill="white" />
+            <rect x="74" y="14" width="12" height="12" fill="white" />
+            <rect x="14" y="74" width="12" height="12" fill="white" />
+            <rect x="18" y="18" width="4" height="4" fill="black" />
+            <rect x="78" y="18" width="4" height="4" fill="black" />
+            <rect x="18" y="78" width="4" height="4" fill="black" />
+            <!-- Inner random grids representing encoded bits -->
+            <rect x="40" y="15" width="5" height="5" fill="black" />
+            <rect x="55" y="25" width="5" height="5" fill="black" />
+            <rect x="35" y="45" width="10" height="5" fill="black" />
+            <rect x="50" y="55" width="5" height="10" fill="black" />
+            <rect x="15" y="45" width="8" height="5" fill="black" />
+            <rect x="75" y="45" width="5" height="10" fill="black" />
+            <rect x="45" y="75" width="10" height="5" fill="black" />
+            <rect x="70" y="72" width="12" height="12" fill="black" />
+          </svg>
+          <h4 style="font-size:1rem; margin-bottom:4px;">Shreyanshi Jangid</h4>
+          <p style="font-size:0.75rem; opacity:0.6; margin-bottom:6px;">JIET1234</p>
+          <div style="font-size:0.8rem; color:var(--accent-electric); font-family:monospace; margin-bottom:14px;">IRIS Wallet ID: IW-2024-0904</div>
+          <div class="flex gap-2">
+            <button class="btn-ghost" onclick="alert('Downloading IRIS encrypted QR code pass...')">Download QR</button>
+            <button class="btn-ghost" onclick="alert('Secure QR code links shared successfully.')">Share QR</button>
+          </div>
+        </div>
+
+        <div class="panel-card glass">
+          <h3>Payment Panel</h3>
+          <p style="font-size:0.75rem; opacity:0.6; text-align:center;">Current Wallet Balance</p>
+          <div class="orbitron" style="font-size:2.5rem; color:var(--accent-electric); font-weight:900; text-align:center; margin:10px 0 20px;" id="qr-wallet-balance">₹450</div>
+
+          <div class="mb-4">
+            <label style="font-size:0.8rem; display:block; margin-bottom:6px;">Enter Amount</label>
+            <div style="position:relative;">
+              <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); font-weight:600;">₹</span>
+              <input type="number" id="qr-pay-amount" class="input-glass" style="width:100%; padding-left:26px; font-size:1.1rem; font-weight:bold;" placeholder="0">
+            </div>
+          </div>
+          <div class="chip-container mb-4">
+            <button class="btn-ghost" style="padding:6px 12px;" onclick="fillPayAmount(20)">+ ₹20</button>
+            <button class="btn-ghost" style="padding:6px 12px;" onclick="fillPayAmount(50)">+ ₹50</button>
+            <button class="btn-ghost" style="padding:6px 12px;" onclick="fillPayAmount(100)">+ ₹100</button>
+            <button class="btn-ghost" style="padding:6px 12px;" onclick="fillPayAmount(200)">+ ₹200</button>
+          </div>
+          <button class="btn-gradient" style="width:100%; padding:12px;" onclick="payViaQR()">Pay via QR</button>
+
+          <h4 style="font-size:0.85rem; margin-top:20px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:6px;">Last 5 Transactions</h4>
+          <table class="custom-table" style="font-size:0.78rem;" id="qr-history-table">
+            <!-- Filled dynamically in script -->
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: MEAL PLAN -->
+    <section id="meal-plan" class="module-tab">
+      <div class="page-header">
+        <h2 class="page-title orbitron">Meal Plan Subscription</h2>
+        <p class="page-subtitle">Subscribe to daily meal plans and save up to 20% on campus diets.</p>
+      </div>
+
+      <div class="wallet-card" style="border-left: 4px solid var(--accent-purple);">
+        <h3 class="orbitron" style="font-size:0.95rem; color:var(--accent-electric); display:flex; justify-content:space-between; margin-bottom:12px;">
+          <span>🌟 MONTHLY MEAL PLAN — ACTIVE</span>
+          <span style="font-size:0.75rem; color:var(--color-green)">Valid</span>
+        </h3>
+        <p style="font-size:0.8rem; margin-bottom:4px;"><strong>Plan coverage:</strong> Full Day (Breakfast + Lunch + Dinner)</p>
+        <p style="font-size:0.8rem; margin-bottom:4px;"><strong>Valid Range:</strong> June 1 – June 30, 2026</p>
+        <p style="font-size:0.8rem; color:var(--color-green); margin-bottom:12px;"><strong>Frugal Metrics:</strong> ₹840 saved this month</p>
+        <div style="font-size:0.75rem; clear:both; margin-bottom:6px;">Days Remaining: 21</div>
+        <div class="bar-outer" style="margin:0 0 14px 0; height:8px;"><div class="bar-inner" style="width:70%; background:var(--accent-electric)"></div></div>
+        <div class="flex gap-2">
+          <button class="btn-gradient" style="padding:6px 12px; font-size:0.75rem;" onclick="alert('Meal plan renewed until July 30, 2026!')">Renew Plan</button>
+          <button class="btn-ghost" onclick="alert('Modification module available during revision windows.')">Modify Plan</button>
+        </div>
+      </div>
+
+      <div class="grid-3-col grid mb-4">
+        <div class="panel-card glass" style="position:relative;">
+          <h4>Breakfast Plan</h4>
+          <p class="orbitron" style="font-size:1.1rem; color:var(--accent-electric); margin:4px 0;">₹599/month</p>
+          <p style="font-size:0.75rem; opacity:0.6; margin-bottom:12px;">Saves ₹180 on single ordering</p>
+          <p style="font-size:0.75rem; margin-bottom:16px;">✓ Mon–Sat standard breakfast items (8–10 AM)</p>
+          <button class="btn-gradient" style="width:100%; padding:6px; font-size:0.75rem;" onclick="alert('Subscribed to Breakfast Plan!')">Subscribe</button>
+        </div>
+        <div class="panel-card glass">
+          <h4>Lunch Plan</h4>
+          <p class="orbitron" style="font-size:1.1rem; color:var(--accent-electric); margin:4px 0;">₹899/month</p>
+          <p style="font-size:0.75rem; opacity:0.6; margin-bottom:12px;">Saves ₹270 on single ordering</p>
+          <p style="font-size:0.75rem; margin-bottom:16px;">✓ Mon–Sat rich lunch meals (12:30–2:30 PM)</p>
+          <button class="btn-gradient" style="width:100%; padding:6px; font-size:0.75rem;" onclick="alert('Subscribed to Lunch Plan!')">Subscribe</button>
+        </div>
+        <div class="panel-card glass" style="border-color:var(--color-orange)">
+          <div style="position:absolute; top:10px; right:12px; font-size:7px; background:var(--color-orange); padding:2px 4px; border-radius:3px;">⭐ MOST POPULAR</div>
+          <h4>Full Day Plan</h4>
+          <p class="orbitron" style="font-size:1.1rem; color:var(--color-orange); margin:4px 0;">₹1,799/month</p>
+          <p style="font-size:0.75rem; opacity:0.6; margin-bottom:12px;">Saves ₹840 on single ordering</p>
+          <p style="font-size:0.75rem; margin-bottom:16px;">✓ All 3 meals (breakfast, lunch, dinner) daily</p>
+          <button class="btn-gradient" style="width:100%; padding:6px; font-size:0.75rem; background:linear-gradient(135deg, var(--color-orange), var(--accent-purple));" onclick="alert('Subscribed to Full Day Plan!')">Subscribe</button>
+        </div>
+      </div>
+
+      <div class="panel-card glass">
+        <h3>Weekly Meal Calendar</h3>
+        <div class="calendar-grid grid">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+          <div class="cal-cell" style="background:var(--accent-indigo);">B. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">B. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">B. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">B. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">B. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">B. ✓</div><div class="cal-cell" style="background:rgba(255,255,255,0.02)">Rest</div>
+          <div class="cal-cell" style="background:var(--accent-indigo);">L. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">L. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">L. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">L. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">L. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">L. ✓</div><div class="cal-cell" style="background:rgba(255,255,255,0.02)">Rest</div>
+          <div class="cal-cell" style="background:var(--accent-indigo);">D. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">D. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">D. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">D. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">D. ✓</div><div class="cal-cell" style="background:var(--accent-indigo);">D. ✓</div><div class="cal-cell" style="background:rgba(255,255,255,0.02)">Rest</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: WALLET -->
+    <section id="wallet" class="module-tab">
+      <div class="page-header">
+        <h2 class="page-title orbitron">IRIS Wallet</h2>
+      </div>
+
+      <div class="wallet-card flex justify-between items-center">
+        <div>
+          <span style="font-size:0.7rem; font-family:monospace; opacity:0.6;">SHARED WALLET CORE</span>
+          <h3 class="orbitron" style="font-size:1.4rem; font-weight:900; margin:4px 0 10px;">₹450.00</h3>
+          <p style="font-size:0.75rem; opacity:0.6;">Wallet ID: IW-2024-0904</p>
+        </div>
+        <div style="text-align:right;">
+          <h4 style="font-size:0.95rem;">Shreyanshi J.</h4>
+          <span class="pill" style="background:rgba(255,255,255,0.15)">Student Portal</span>
+        </div>
+        <!-- Hex background pattern simulation via SVG decoration -->
+        <svg style="position:absolute; right:10px; top:10px; width:120px; height:120px; opacity:0.04; pointer-events:none;"><path d="M0 20 L30 0 L60 20 L60 60 L30 80 L0 60 Z M60 80 L90 60 L120 80 L120 120 L90 140 L60 120 Z" fill="white" /></svg>
+      </div>
+
+      <div class="grid-3-col grid mb-4">
+        <div class="panel-card glass text-center" style="cursor:pointer;" onclick="toggleAddMoneyPanel()">
+          <span style="font-size:1.5rem; display:block; margin-bottom:6px;">➕</span>
+          <span style="font-size:0.85rem; font-weight:600;">Add Money</span>
+        </div>
+        <div class="panel-card glass text-center" style="cursor:pointer;" onclick="alert('Transfer to other campus scholars: Search target student ID.')">
+          <span style="font-size:1.5rem; display:block; margin-bottom:6px;">↗️</span>
+          <span style="font-size:0.85rem; font-weight:600;">Transfer Funds</span>
+        </div>
+        <div class="panel-card glass text-center" style="cursor:pointer;" onclick="alert('Comprehensive encrypted Statement sent to institutional mail register.')">
+          <span style="font-size:1.5rem; display:block; margin-bottom:6px;">📜</span>
+          <span style="font-size:0.85rem; font-weight:600;">Monthly Statement</span>
+        </div>
+      </div>
+
+      <!-- Collapsible Add Money Panel -->
+      <div id="add-money-expanded" class="panel-card glass mb-4" style="display:none;">
+        <h3>Add Money Gateway</h3>
+        <div class="mb-4">
+          <label style="font-size:0.8rem; display:block; margin-bottom:6px;">Recharge Amount</label>
+          <input type="number" id="recharge-amount-input" class="input-glass" style="width:100%; font-size:1rem;" placeholder="₹ Enter Amount">
+        </div>
+        <div class="chip-container mb-4">
+          <button class="btn-ghost" onclick="fillRechargeAmount(100)">₹100</button>
+          <button class="btn-ghost" onclick="fillRechargeAmount(200)">₹200</button>
+          <button class="btn-ghost" onclick="fillRechargeAmount(500)">₹500</button>
+          <button class="btn-ghost" onclick="fillRechargeAmount(1000)">₹1000</button>
+        </div>
+        <button class="btn-gradient" style="width:100%; padding:10px;" onclick="addWalletFunds()">Verify and Add Funds</button>
+      </div>
+
+      <!-- Spending Analytics bar chart CSS only -->
+      <div class="panel-card glass mb-4">
+        <div class="flex justify-between items-center" style="margin-bottom:10px;">
+          <h3>Spending This Month</h3>
+          <span class="orbitron" style="font-weight:750; color:var(--accent-electric)">₹1,840</span>
+        </div>
+        <div class="spending-bars">
+          <div class="spend-bar-row">
+            <span style="width:70px;">Breakfast</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 25%; background: var(--accent-indigo);"></div></div>
+            <span>₹420</span>
+          </div>
+          <div class="spend-bar-row">
+            <span style="width:70px;">Lunch</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 45%; background: var(--accent-purple);"></div></div>
+            <span>₹680</span>
+          </div>
+          <div class="spend-bar-row">
+            <span style="width:70px;">Snacks</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 20%; background: var(--accent-electric);"></div></div>
+            <span>₹380</span>
+          </div>
+          <div class="spend-bar-row">
+            <span style="width:70px;">Beverages</span>
+            <div class="bar-outer"><div class="bar-inner" style="width: 15%; background: #0033A0;"></div></div>
+            <span>₹360</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction History Table -->
+      <div class="panel-card glass">
+        <h3>Statement Transactions</h3>
+        <table class="custom-table" style="font-size:0.8rem;">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Type</th>
+              <th style="text-align:right">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="wallet-ledger-rows">
+            <!-- Rendered in script -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 8: NUTRITION -->
+    <section id="nutrition" class="module-tab">
+      <div class="page-header">
+        <h2 class="page-title orbitron">Nutrition Tracker</h2>
+        <p class="page-subtitle">Monitor your daily caloric and nutrient intake indicators.</p>
+      </div>
+
+      <div class="grid-two-col grid">
+        <div class="panel-card glass flex items-center justify-between" style="padding:20px;">
+          <div class="progress-ring-container" style="width:140px;">
+            <div class="ring-wrapper" style="width:120px; height:120px;">
+              <svg style="transform: rotate(-90deg); width:120px; height:120px;">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--accent-electric)" stroke-width="8" stroke-dasharray="314" stroke-dashoffset="25" stroke-linecap="round"/>
+              </svg>
+              <div class="ring-text orbitron" style="font-size:1.2rem;">1,840</div>
+            </div>
+            <span style="font-size:0.75rem;">Total kcal / 2,000 goal</span>
+            <span style="font-size:0.65rem; color:var(--color-green); margin-top:2px;">92% of daily limit</span>
+          </div>
+
+          <div style="flex:1; margin-left:24px; display:flex; flex-direction:column; gap:8px;">
+            <div>
+              <div class="flex justify-between" style="font-size:0.75rem; margin-bottom:2px;"><span>Protein</span><strong>68g / 80g</strong></div>
+              <div class="bar-outer" style="margin:0; height:6px;"><div class="bar-inner" style="width:85%; background:var(--color-green)"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between" style="font-size:0.75rem; margin-bottom:2px;"><span>Carbohydrates</span><strong>210g / 250g</strong></div>
+              <div class="bar-outer" style="margin:0; height:6px;"><div class="bar-inner" style="width:84%; background:var(--color-orange)"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between" style="font-size:0.75rem; margin-bottom:2px;"><span>Fats</span><strong>42g / 60g</strong></div>
+              <div class="bar-outer" style="margin:0; height:6px;"><div class="bar-inner" style="width:70%; background:var(--accent-electric)"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between" style="font-size:0.75rem; margin-bottom:2px;"><span>Dietary Fiber</span><strong>18g / 25g</strong></div>
+              <div class="bar-outer" style="margin:0; height:6px;"><div class="bar-inner" style="width:72%; background:#0033A0"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card glass">
+          <h3>Meals Tracked Today</h3>
+          <div style="display:flex; flex-direction:column; gap:12px; font-size:0.8rem; padding-left:10px;">
+            <div style="border-left:2px solid var(--color-green); padding-left:14px; position:relative;">
+              <span style="position:absolute; left:-6px; top:2px; width:10px; height:10px; border-radius:50%; background:var(--color-green)"></span>
+              <div class="flex justify-between"><strong>Breakfast (8:45 AM)</strong><span style="color:var(--accent-electric);">420 kcal</span></div>
+              <p style="opacity:0.6;">Masala Dosa, Tea</p>
+            </div>
+            <div style="border-left:2px solid var(--color-orange); padding-left:14px; position:relative;">
+              <span style="position:absolute; left:-6px; top:2px; width:10px; height:10px; border-radius:50%; background:var(--color-orange)"></span>
+              <div class="flex justify-between"><strong>Lunch (1:15 PM)</strong><span style="color:var(--accent-electric);">680 kcal</span></div>
+              <p style="opacity:0.6;">Dal Rice, Roti</p>
+            </div>
+            <div style="border-left:2px solid var(--accent-electric); padding-left:14px; position:relative;">
+              <span style="position:absolute; left:-6px; top:2px; width:10px; height:10px; border-radius:50%; background:var(--accent-electric)"></span>
+              <div class="flex justify-between"><strong>Snacks (4:30 PM)</strong><span style="color:var(--accent-electric);">340 kcal</span></div>
+              <p style="opacity:0.6;">Samosa, Cold Coffee</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Nutrition Stacked Bar Chart CSS Only -->
+      <div class="panel-card glass mt-4">
+        <h3>Weekly Daily Intake (kcal)</h3>
+        <div class="stacked-chart">
+          <div class="bar-column">
+            <div class="bar-segment" style="height:40px; background:var(--accent-indigo);"></div>
+            <div class="bar-segment" style="height:60px; background:var(--accent-purple);"></div>
+            <div class="bar-segment" style="height:40px; background:var(--accent-electric);"></div>
+            <span class="chart-label">Mon</span>
+          </div>
+          <div class="bar-column">
+            <div class="bar-segment" style="height:35px; background:var(--accent-indigo);"></div>
+            <div class="bar-segment" style="height:55px; background:var(--accent-purple);"></div>
+            <div class="bar-segment" style="height:45px; background:var(--accent-electric);"></div>
+            <span class="chart-label">Tue</span>
+          </div>
+          <div class="bar-column">
+            <div class="bar-segment" style="height:45px; background:var(--accent-indigo);"></div>
+            <div class="bar-segment" style="height:62px; background:var(--accent-purple);"></div>
+            <div class="bar-segment" style="height:38px; background:var(--accent-electric);"></div>
+            <span class="chart-label">Wed</span>
+          </div>
+          <div class="bar-column">
+            <div class="bar-segment" style="height:42px; background:var(--accent-indigo);"></div>
+            <div class="bar-segment" style="height:58px; background:var(--accent-purple);"></div>
+            <div class="bar-segment" style="height:40px; background:var(--accent-electric);"></div>
+            <span class="chart-label">Thu</span>
+          </div>
+          <div class="bar-column">
+            <div class="bar-segment" style="height:38px; background:var(--accent-indigo);"></div>
+            <div class="bar-segment" style="height:65px; background:var(--accent-purple);"></div>
+            <div class="bar-segment" style="height:42px; background:var(--accent-electric);"></div>
+            <span class="chart-label">Fri</span>
+          </div>
+          <div class="bar-column">
+            <div class="bar-segment" style="height:30px; background:var(--accent-indigo);"></div>
+            <div class="bar-segment" style="height:50px; background:var(--accent-purple);"></div>
+            <div class="bar-segment" style="height:35px; background:var(--accent-electric);"></div>
+            <span class="chart-label">Sat</span>
+          </div>
+          <div class="bar-column">
+            <div class="bar-segment" style="height:25px; background:var(--accent-indigo);"></div>
+            <div class="bar-segment" style="height:45px; background:var(--accent-purple);"></div>
+            <div class="bar-segment" style="height:20px; background:var(--accent-electric);"></div>
+            <span class="chart-label">Sun</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3-col grid mt-4">
+        <div class="panel-card glass" style="border-top:2px solid #0033A0;">💧 Drink at least 8 glasses of water daily for clear cognitive agility.</div>
+        <div class="panel-card glass" style="border-top:2px solid var(--color-green)">🥦 Incorporate organic salad vegetables to nourish balanced energy bars.</div>
+        <div class="panel-card glass" style="border-top:2px solid var(--color-orange)">⏰ Eat structural meals predictably to optimize metabolic processing speed.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: FEEDBACK -->
+    <section id="feedback" class="module-tab">
+      <div class="page-header">
+        <h2 class="page-title orbitron">Canteen Feedback</h2>
+        <p class="page-subtitle">Help us optimize food preparation and logistical speeds.</p>
+      </div>
+
+      <div class="grid-two-col grid">
+        <div class="panel-card glass">
+          <h3>Feedback Form</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;" class="mb-4">
+            <div>
+              <label style="font-size:0.75rem; display:block; margin-bottom:4px;">Meal Segment</label>
+              <select class="input-glass" style="width:100%;">
+                <option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; display:block; margin-bottom:4px;">Target Item</label>
+              <select class="input-glass" style="width:100%;">
+                <option>Masala Dosa</option><option>Veg Burger</option><option>Paneer Roll</option><option>Cold Coffee</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-4" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="flex justify-between items-center">
+              <span style="font-size:0.8rem;">Food Quality</span>
+              <div class="stars-row" onclick="rateStars(this)"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            </div>
+            <div class="flex justify-between items-center">
+              <span style="font-size:0.8rem;">Service Logistics</span>
+              <div class="stars-row" onclick="rateStars(this)"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            </div>
+            <div class="flex justify-between items-center">
+              <span style="font-size:0.8rem;">Hygiene & Care</span>
+              <div class="stars-row" onclick="rateStars(this)"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            </div>
+            <div class="flex justify-between items-center">
+              <span style="font-size:0.8rem;">Cost Value</span>
+              <div class="stars-row" onclick="rateStars(this)"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <textarea class="input-glass" style="width:100%; height:90px; resize:none;" placeholder="Optionally add additional details here to assist staff..."></textarea>
+          </div>
+          <button class="btn-gradient" style="width:100%; padding:10px;" onclick="alert('Thank you! Your verified rating card was written to the admin console.')">Submit Feedback</button>
+        </div>
+
+        <div class="panel-card glass">
+          <h3>Community Summary</h3>
+          <div class="flex items-center justify-between" style="border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px; margin-bottom:14px;">
+            <div>
+              <div class="orbitron" style="font-size:2.8rem; color:var(--accent-electric); font-weight:900;">4.3</div>
+              <span style="font-size:0.75rem; opacity:0.6;">Based on 1,247 reviews</span>
+            </div>
+            <div style="flex:1; margin-left:18px; font-size:0.7rem; opacity:0.8; display:flex; flex-direction:column; gap:3px;">
+              <div class="flex items-center"><span>5★</span><div class="bar-outer" style="height:5px; margin:0 8px;"><div class="bar-inner" style="width:68%; background:#FBBF24;"></div></div><span>68%</span></div>
+              <div class="flex items-center"><span>4★</span><div class="bar-outer" style="height:5px; margin:0 8px;"><div class="bar-inner" style="width:54%; background:#FBBF24;"></div></div><span>54%</span></div>
+              <div class="flex items-center"><span>3★</span><div class="bar-outer" style="height:5px; margin:0 8px;"><div class="bar-inner" style="width:20%; background:#FBBF24;"></div></div><span>20%</span></div>
+              <div class="flex items-center"><span>2★</span><div class="bar-outer" style="height:5px; margin:0 8px;"><div class="bar-inner" style="width:9%; background:#FBBF24;"></div></div><span>9%</span></div>
+              <div class="flex items-center"><span>1★</span><div class="bar-outer" style="height:5px; margin:0 8px;"><div class="bar-inner" style="width:3%; background:#FBBF24;"></div></div><span>3%</span></div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px; font-size:0.78rem;">
+            <div>
+              <div class="flex justify-between"><strong>Sumit R. (Student)</strong><span style="color:#FBBF24;">★★★★★</span></div>
+              <p style="opacity:0.8; margin-top:2px;">"Masala Dosa is consistently excellent. Service is fast post-retinal pass scan too!"</p>
+            </div>
+            <div>
+              <div class="flex justify-between"><strong>Prof. Sharda V.</strong><span style="color:#FBBF24;">★★★★☆</span></div>
+              <p style="opacity:0.8; margin-top:2px;">"Great hygienic care. Highly recommend the nutrition breakdown indicators."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: ADMIN PANEL -->
+    <section id="admin" class="module-tab">
+      <div class="page-header">
+        <h2 class="page-title orbitron">Canteen Admin</h2>
+        <p class="page-subtitle">Kitchen staff and logistical coordination terminal.</p>
+      </div>
+
+      <div class="admin-warning glass">
+        🔒 <strong>Authorized Staff only:</strong> Level 1 credential access verified for kitchen terminals.
+      </div>
+
+      <div class="admin-subtabs">
+        <span class="admin-subtab active" onclick="adminTabSwitch(this, 'admin-menu')">Menu Management</span>
+        <span class="admin-subtab" onclick="adminTabSwitch(this, 'admin-inventory')">Inventory Tracker</span>
+        <span class="admin-subtab" onclick="adminTabSwitch(this, 'admin-live')">Live Orders (12)</span>
+        <span class="admin-subtab" onclick="adminTabSwitch(this, 'admin-reports')">Performance Reports</span>
+      </div>
+
+      <!-- Tab 1 Menu Management -->
+      <div id="admin-menu" class="admin-sub-panel active">
+        <div class="flex justify-between items-center mb-4">
+          <h4>Menu Items Directory</h4>
+          <button class="btn-gradient" style="padding:6px 12px; font-size:0.75rem;" onclick="toggleAddMenuForm()">+ Add New Item</button>
+        </div>
+
+        <!-- Collapsible Add Item Form -->
+        <div id="admin-add-item-form-container" class="panel-card glass mb-4" style="display:none;">
+          <h4>Register New Menu Item</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;" class="mb-4">
+            <input type="text" id="add-item-name" class="input-glass" placeholder="Item Name">
+            <select id="add-item-category" class="input-glass">
+              <option>Breakfast</option><option>Lunch</option><option>Snacks</option><option>Beverages</option><option>Specials</option>
+            </select>
+            <input type="number" id="add-item-price" class="input-glass" placeholder="Price (₹)">
+            <input type="text" id="add-item-emoji" class="input-glass" placeholder="Emoji (e.g. 🍨)">
+          </div>
+          <button class="btn-gradient" style="padding:8px 16px; font-size:0.8rem;" onclick="addMenuItemToRegistry()">Add Item Code</button>
+        </div>
+
+        <table class="custom-table" style="font-size:0.8rem;">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Inventory Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-menu-rows">
+            <!-- Dynamic items rendered -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab 2 Inventory Tracker -->
+      <div id="admin-inventory" class="admin-sub-panel">
+        <table class="custom-table" style="font-size:0.8rem;">
+          <thead>
+            <tr>
+              <th>Commodity</th>
+              <th>Volume Qty</th>
+              <th>Unit</th>
+              <th>Alert Limit</th>
+              <th>Status</th>
+              <th>Log Update</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Rice</td><td>50</td><td>kg</td><td>10 kg</td><td><span class="status-pill status-delivered">In Stock</span></td><td><button class="btn-ghost" style="font-size:10px;" onclick="alert('Add logistics dispatch order.')">Refill</button></td></tr>
+            <tr><td>Dal</td><td>20</td><td>kg</td><td>5 kg</td><td><span class="status-pill status-delivered">In Stock</span></td><td><button class="btn-ghost" style="font-size:10px;" onclick="alert('Add logistics dispatch order.')">Refill</button></td></tr>
+            <tr><td>Paneer</td><td>2</td><td>kg</td><td>3 kg</td><td><span class="status-pill status-preparing">Low Stock</span></td><td><button class="btn-ghost" style="font-size:10px;" onclick="alert('Refill order added!')">Refill</button></td></tr>
+            <tr><td>Bread</td><td>1</td><td>loaf</td><td>2</td><td><span class="status-pill status-preparing">Low Stock</span></td><td><button class="btn-ghost" style="font-size:10px;" onclick="alert('Refill order added!')">Refill</button></td></tr>
+            <tr><td>Cold Drinks</td><td>8</td><td>units</td><td>10</td><td><span class="status-pill status-preparing">Low Stock</span></td><td><button class="btn-ghost" style="font-size:10px;" onclick="alert('Refill order added!')">Refill</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab 3 Live Orders -->
+      <div id="admin-live" class="admin-sub-panel">
+        <div class="flex items-center gap-2 mb-4">
+          <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--color-green); animation:pulse 1s infinite;"></span>
+          <span style="font-size:0.85rem;">Active Kitchen Line (12 in Queue)</span>
+        </div>
+        <table class="custom-table" style="font-size:0.8rem;">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Scholastic Node</th>
+              <th>Order Items</th>
+              <th>Status</th>
+              <th>Action Panel</th>
+            </tr>
+          </thead>
+          <tbody id="admin-live-orders-rows">
+            <!-- Dynamic live orders action list in JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab 4 Reports -->
+      <div id="admin-reports" class="admin-sub-panel">
+        <div class="stats-row grid" style="margin-top:10px;">
+          <div class="stat-card glass" style="padding:10px;">
+            <div class="stat-label">Total Volume Sales</div>
+            <div class="stat-value orbitron" style="font-size:1.2rem;">₹1,47,900</div>
+          </div>
+          <div class="stat-card glass" style="padding:10px;">
+            <div class="stat-label">System Orders Fulfilled</div>
+            <div class="stat-value orbitron" style="font-size:1.2rem;">4,810</div>
+          </div>
+          <div class="stat-card glass" style="padding:10px;">
+            <div class="stat-label">Avg Cart Price</div>
+            <div class="stat-value orbitron" style="font-size:1.2rem;">₹84.50</div>
+          </div>
+        </div>
+
+        <div class="grid-two-col grid mt-4">
+          <div class="panel-card glass text-center">
+            <h4>Sales Trend Last 7 Days (₹)</h4>
+            <div class="stacked-chart" style="height:120px;">
+              <div class="bar-column"><div class="bar-segment" style="height:50px; background:var(--accent-electric)"></div><span class="chart-label">Mon</span></div>
+              <div class="bar-column"><div class="bar-segment" style="height:62px; background:var(--accent-electric)"></div><span class="chart-label">Tue</span></div>
+              <div class="bar-column"><div class="bar-segment" style="height:70px; background:var(--accent-electric)"></div><span class="chart-label">Wed</span></div>
+              <div class="bar-column"><div class="bar-segment" style="height:58px; background:var(--accent-electric)"></div><span class="chart-label">Thu</span></div>
+              <div class="bar-column"><div class="bar-segment" style="height:80px; background:var(--accent-electric)"></div><span class="chart-label">Fri</span></div>
+              <div class="bar-column"><div class="bar-segment" style="height:92px; background:var(--accent-electric)"></div><span class="chart-label">Sat</span></div>
+              <div class="bar-column"><div class="bar-segment" style="height:40px; background:var(--accent-electric)"></div><span class="chart-label">Sun</span></div>
+            </div>
+          </div>
+
+          <div class="panel-card glass flex" style="flex-direction:column; align-items:center; justify-content:center;">
+            <h4>Revenue Share</h4>
+            <div class="pie-approx"></div>
+            <div style="font-size:0.75rem; text-align:left; width:100%; display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <div>🟣 Lunch: 38%</div>
+              <div>🔵 Breakfast: 28%</div>
+              <div>🟣 Snacks: 20%</div>
+              <div>🔴 Beverages: 14%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CART QUANTITY/SUCCESS OVERLAY MODAL -->
+  <div class="modal-overlay" id="order-success-modal">
+    <div class="modal glass">
+      <svg class="modal-tick-svg" viewBox="0 0 24 24">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <polyline points="22 4 12 14.01 9 11.01" />
+      </svg>
+      <h2 class="orbitron">Order Placed Successfully!</h2>
+      <p style="font-size: 0.85rem; opacity:0.6; margin-top:6px;" id="success-order-id-label">Order #ORD006 • Ready in 18 mins</p>
+      <div class="modal-actions">
+        <button class="btn-gradient" style="padding:8px 16px;" onclick="closeSuccessModal('my-orders')">Track Order</button>
+        <button class="btn-ghost" onclick="closeSuccessModal('menu')">New Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // CORE GLOBAL STATES
+    let currentWalletBalance = 450;
+    let selectedOrderType = 'dine';
+    let selectedPaymentMethod = 'wallet';
+    let currentCategoryFilter = 'All';
+
+    // CART STATE MAP: [itemId] -> quantity
+    let userCart = {
+      "item-1": 1,
+      "item-4": 1,
+      "item-7": 1
+    };
+
+    // ITEM CATALOGUE DATA Registry
+    const initialMenuItems = [
+      { id: "item-1", name: "Masala Dosa", desc: "Crispy rice crepe with spiced potato filling, sambar and coconut dip.", price: 55, cat: "Breakfast", rating: 4.5, emoji: "🍛", avail: true },
+      { id: "item-2", name: "Poha", desc: "Flattened rice tempered with turmeric, curry leaves and mustard seeds.", price: 30, cat: "Breakfast", rating: 4.1, emoji: "🥗", avail: true },
+      { id: "item-3", name: "Veg Burger", desc: "Toasted potato bun enclosing crispy veggie patty with chef's special dressing.", price: 65, cat: "Snacks", rating: 4.3, emoji: "🍔", avail: true },
+      { id: "item-4", name: "Paneer Roll", desc: "Tandoored cottage cheese cubes wrapped in layered paratha wrap.", price: 70, cat: "Snacks", rating: 4.6, emoji: "🌯", avail: true },
+      { id: "item-5", name: "Dal Rice Combo", desc: "Traditional homestyle pigeon pea stew paired with long grain basmati rice.", price: 60, cat: "Lunch", rating: 4.2, emoji: "🍱", avail: true },
+      { id: "item-6", name: "Rajma Chawal", desc: "Spiced red kidney bean curry with flavored cumin basmati rice pilaf.", price: 65, cat: "Lunch", rating: 4.7, emoji: "🍛", avail: true },
+      { id: "item-7", name: "Cold Coffee", desc: "Frothy blended coffee served chilled with chocolate syrup.", price: 55, cat: "Beverages", rating: 4.8, emoji: "☕", avail: true },
+      { id: "item-8", name: "Masala Chai", desc: "Aromatic freshly brewed CTC black tea with cardamoms and ginger.", price: 15, cat: "Beverages", rating: 4.4, emoji: "🍵", avail: true },
+      { id: "item-9", name: "Pasta Arrabbiata", desc: "Penne pasta tossed in garlic, tomatoes, and dried red chili peppers.", price: 80, cat: "Specials", rating: 4.3, emoji: "🍝", avail: true },
+      { id: "item-10", name: "Veg Pizza Slice", desc: "Thin-crust single visual slice loaded with sweetcorn, onions, peppers.", price: 75, cat: "Specials", rating: 4.5, emoji: "🍕", avail: true },
+      { id: "item-11", name: "Fresh Lime Soda", desc: "Chilled carbonate soda custom water tailored sweet or carbon salted.", price: 25, cat: "Beverages", rating: 4.2, emoji: "🥤", avail: true },
+      { id: "item-12", name: "Samosa (2 pcs)", desc: "Flaky pastry casing enveloping seasoned potato green pea fill.", price: 20, cat: "Snacks", rating: 4.0, emoji: "🥟", avail: true }
+    ];
+
+    let currentMenu = [...initialMenuItems];
+
+    // INITIALIZATION & ONLOAD
+    const urlParams = new URLSearchParams(window.location.search);
+    const userRole = urlParams.get('role') || 'student';
+    const userEmail = urlParams.get('email') || 'jangidshreyanshi@gmail.com';
+    const iframeTheme = urlParams.get('theme') || 'dark';
+
+    if (iframeTheme === 'light') {
+      document.documentElement.classList.add('theme-light');
+      document.body.classList.add('theme-light');
+    } else {
+      document.documentElement.classList.remove('theme-light');
+      document.body.classList.remove('theme-light');
+    }
+
+    window.addEventListener('load', () => {
+      document.getElementById('dashboard-date').innerText = 'Today\'s canteen overview — ' + new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      renderCatalog();
+      syncCartIndicators();
+      renderCartUI();
+      renderQRHistoryAndLedgers();
+      renderAdminMenuPanel();
+      renderAdminLiveOrders();
+
+      // Dynamic User profile updating & Admin hiding
+      let userName = "Shreyanshi Jangid";
+      if (userEmail && !userEmail.includes("jangidshreyanshi")) {
+        const parts = userEmail.split("@")[0].split(".");
+        userName = parts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(" ");
+      }
+      const initials = userName.split(" ").map(n => n[0] || '').join("").toUpperCase();
+
+      const userRow = document.getElementById('user-row');
+      if (userRow) {
+        userRow.innerHTML = `
+          <div class="avatar-circle" style="flex-shrink:0;">${initials}</div>
+          <div class="u-info">
+            <h5 style="font-size:0.8rem; font-weight:600;">${userName}</h5>
+            <span class="pill" style="background:var(--accent-purple); color:white; font-size:9px;">${userRole.charAt(0).toUpperCase() + userRole.slice(1)}</span>
+          </div>
+        `;
+      }
+
+      const adminLink = document.getElementById('canteen-nav-admin');
+      if (adminLink && userRole !== 'admin' && userRole !== 'director') {
+        adminLink.style.display = 'none';
+      }
+
+      // Hide the canteen metrics dashboard from students completely and redirect default tab
+      if (userRole !== 'admin' && userRole !== 'director') {
+        const dashboardLink = document.getElementById('canteen-nav-dashboard');
+        if (dashboardLink) {
+          dashboardLink.style.display = 'none';
+        }
+        const orderFoodLink = document.getElementById('canteen-nav-order-food');
+        if (orderFoodLink) {
+          document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+          orderFoodLink.classList.add('active');
+          document.querySelectorAll('.module-tab').forEach(tab => tab.classList.remove('active'));
+          const target = document.getElementById('order-food');
+          if (target) target.classList.add('active');
+        }
+      }
+    });
+
+    // NAVIGATION TABS SWITCH
+    function navSwitch(elem, tabId) {
+      if (tabId === 'admin' && userRole !== 'admin' && userRole !== 'director') {
+        alert("🔒 Unauthorized Access: You do not possess the required secure credentials to access this node.");
+        return;
+      }
+      if (tabId === 'dashboard' && userRole !== 'admin' && userRole !== 'director') {
+        alert("🔒 Unauthorized Access: Canteen metrics dashboard is restricted to administration or management terminals.");
+        return;
+      }
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      elem.classList.add('active');
+      switchTab(tabId);
+    }
+
+    function switchTab(tabId) {
+      if (tabId === 'admin' && userRole !== 'admin' && userRole !== 'director') {
+        alert("🔒 Unauthorized Access: You do not possess the required secure credentials to access this node.");
+        return;
+      }
+      if (tabId === 'dashboard' && userRole !== 'admin' && userRole !== 'director') {
+        alert("🔒 Unauthorized Access: Canteen metrics dashboard is restricted to administration or management terminals.");
+        return;
+      }
+      document.querySelectorAll('.module-tab').forEach(tab => tab.classList.remove('active'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+    }
+
+    function toggleSidebar() {
+      document.body.classList.toggle('collapsed-sidebar');
+      const btn = document.querySelector('.sidebar-collapse-btn');
+      if (document.body.classList.contains('collapsed-sidebar')) {
+        btn.innerText = "→";
+      } else {
+        btn.innerText = "← Collapse Sidebar";
+      }
+    }
+
+    function goToSystemBack() {
+      // In OS environment, tell parent we want to go back or just go back
+      if (window.parent && window.parent !== window) {
+        window.history.back();
+      } else {
+        alert("Returning to main grid...");
+      }
+    }
+
+    // MENU LOGIC
+    function renderCatalog() {
+      const wrapper = document.getElementById('menu-items-container');
+      wrapper.innerHTML = '';
+      
+      const filtered = currentCategoryFilter === 'All' 
+        ? currentMenu 
+        : currentMenu.filter(it => it.cat === currentCategoryFilter);
+
+      filtered.forEach(it => {
+        const inCart = userCart[it.id] || 0;
+        const addBtnLabel = inCart > 0 ? "Added ✓" : "+ Add to Cart";
+        const extraBtnClass = inCart > 0 ? "style='background: #10B981;'" : "";
+
+        const card = document.createElement('div');
+        card.className = 'menu-card glass';
+        card.setAttribute('data-id', it.id);
+
+        let grad = 'linear-gradient(135deg, #4B0082, #5F00B3)';
+        if (it.cat === 'Snacks') grad = 'linear-gradient(135deg, #FF8C00, #F59E0B)';
+        if (it.cat === 'Beverages') grad = 'linear-gradient(135deg, #0033A0, #004BDB)';
+        if (it.cat === 'Specials') grad = 'linear-gradient(135deg, #E31837, #EF4444)';
+
+        card.innerHTML = `
+          <div class="card-banner" style="background: ${grad}">
+            ${it.emoji}
+            ${!it.avail ? '<span class="card-status status-cancelled">Sold Out</span>' : '<span class="card-status status-delivered">Available</span>'}
+          </div>
+          <div class="card-body">
+            <div>
+              <h4 class="item-title">${it.name}</h4>
+              <p class="item-desc">${it.desc}</p>
+              <div style="font-size:10px; color:rgba(255,255,255,0.4)">Category: ${it.cat}</div>
+            </div>
+            <div>
+              <div class="item-star">⭐ ${it.rating} · Fresh</div>
+              <div class="item-price-row">
+                <span class="item-price orbitron">₹${it.price}</span>
+                <button class="btn-add-item" ${extraBtnClass} onclick="handleCartAdd('${it.id}', this)" ${!it.avail ? 'disabled' : ''}>${addBtnLabel}</button>
+              </div>
+            </div>
+          </div>
+        `;
+        wrapper.appendChild(card);
+      });
+    }
+
+    function filterMenu(cat, elem) {
+      document.querySelectorAll('.tab-filter').forEach(btn => btn.classList.remove('active'));
+      elem.classList.add('active');
+      currentCategoryFilter = cat;
+      renderCatalog();
+    }
+
+    function searchMenuItems(query) {
+      const clean = query.toLowerCase().trim();
+      currentMenu = initialMenuItems.filter(it => 
+        it.name.toLowerCase().includes(clean) || 
+        it.desc.toLowerCase().includes(clean)
+      );
+      renderCatalog();
+    }
+
+    function sortMenuItems(criteria) {
+      if (criteria === 'low') {
+        currentMenu.sort((a,b) => a.price - b.price);
+      } else if (criteria === 'high') {
+        currentMenu.sort((a,b) => b.price - a.price);
+      } else {
+        currentMenu = [...initialMenuItems];
+      }
+      renderCatalog();
+    }
+
+    // CART QUANTITY CONTROLLER
+    function handleCartAdd(itemId) {
+      userCart[itemId] = (userCart[itemId] || 0) + 1;
+      syncCartIndicators();
+      renderCartUI();
+      renderCatalog();
+      
+      // Temporary animation label state
+      const entry = document.querySelector(`[data-id="${itemId}"] .btn-add-item`);
+      if (entry) {
+        entry.innerText = "Added ✓";
+        entry.style.background = "#10B981";
+        setTimeout(() => {
+          renderCatalog();
+        }, 1200);
+      }
+    }
+
+    function adjustCartQty(itemId, offset) {
+      const curr = userCart[itemId] || 0;
+      const res = curr + offset;
+      if (res <= 0) {
+        delete userCart[itemId];
+      } else {
+        userCart[itemId] = res;
+      }
+      syncCartIndicators();
+      renderCartUI();
+      renderCatalog();
+    }
+
+    function removeCartItem(itemId) {
+      delete userCart[itemId];
+      syncCartIndicators();
+      renderCartUI();
+      renderCatalog();
+    }
+
+    function syncCartIndicators() {
+      let count = 0;
+      Object.keys(userCart).forEach(id => {
+        count += userCart[id];
+      });
+      document.getElementById('cart-badge-count').innerText = count;
+    }
+
+    function renderCartUI() {
+      const container = document.getElementById('cart-items-wrapper');
+      container.innerHTML = '';
+      
+      const itemKeys = Object.keys(userCart);
+      if (itemKeys.length === 0) {
+        document.getElementById('cart-empty-state').style.display = 'block';
+        document.getElementById('summary-line-items').innerHTML = '<div style="opacity:0.4; font-size:12px; padding:10px 0;">Empty Cart</div>';
+        document.getElementById('summary-grand-total').innerText = '₹0';
+        return;
+      }
+      document.getElementById('cart-empty-state').style.display = 'none';
+
+      let subtotal = 0;
+      let summaryRowsHTML = '';
+
+      itemKeys.forEach(id => {
+        const item = initialMenuItems.find(i => i.id === id);
+        if (!item) return;
+        const qty = userCart[id];
+        const cost = item.price * qty;
+        subtotal += cost;
+
+        // Line Summary
+        summaryRowsHTML += `
+          <div class="summary-row">
+            <span>${item.name} x${qty}</span>
+            <span>₹${cost}</span>
+          </div>
+        `;
+
+        // Cart screen rows
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <div class="flex items-center">
+            <span style="font-size:1.5rem; margin-right:12px;">${item.emoji}</span>
+            <div>
+              <h5 style="font-weight:600; font-size:0.9rem;">${item.name}</h5>
+              <span style="font-size:11px; opacity:0.6;">₹${item.price} each</span>
+            </div>
+          </div>
+          <div class="flex items-center">
+            <div class="qty-ctrl">
+              <button class="btn-qty" onclick="adjustCartQty('${id}', -1)">−</button>
+              <span class="orbitron" style="font-size:12px; min-width:14px; text-align:center;">${qty}</span>
+              <button class="btn-qty" onclick="adjustCartQty('${id}', 1)">+</button>
+            </div>
+            <span class="orbitron" style="font-size:11px; font-weight:700; width:50px; text-align:right;">₹${cost}</span>
+            <button class="remove-item" onclick="removeCartItem('${id}')">✕</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      const gst = Math.round(subtotal * 0.05);
+      const discount = subtotal > 150 ? 20 : 0;
+      const total = subtotal + gst - discount;
+
+      document.getElementById('summary-line-items').innerHTML = `
+        ${summaryRowsHTML}
+        <div class="summary-row" style="margin-top:10px; border-top:1px solid rgba(255,255,255,0.06); padding-top:8px;">
+          <span>Subtotal</span>
+          <span>₹${subtotal}</span>
+        </div>
+        <div class="summary-row">
+          <span>GST (5%)</span>
+          <span>₹${gst}</span>
+        </div>
+        <div class="summary-row" style="color:var(--color-green)">
+          <span>Discount (Coupon)</span>
+          <span>-₹${discount}</span>
+        </div>
+      `;
+      document.getElementById('summary-grand-total').innerText = '₹' + total;
+    }
+
+    function setOrderType(type) {
+      selectedOrderType = type;
+      if (type === 'dine') {
+        document.getElementById('order-type-dine').className = 'btn-gradient p-2';
+        document.getElementById('order-type-take').className = 'btn-ghost p-2';
+      } else {
+        document.getElementById('order-type-dine').className = 'btn-ghost p-2';
+        document.getElementById('order-type-take').className = 'btn-gradient p-2';
+      }
+    }
+
+    function setPaymentMethod(method, elem) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll('.radio-card').forEach(c => c.classList.remove('active'));
+      elem.classList.add('active');
+    }
+
+    function placeCanteenOrder() {
+      // Check if cart is empty
+      if (Object.keys(userCart).length === 0) {
+        alert("Basket consists of nothing! Please grab nutritious meals from the catalog first.");
+        return;
+      }
+      
+      const totalText = document.getElementById('summary-grand-total').innerText;
+      const totalCharge = parseInt(totalText.replace('₹', ''));
+
+      if (selectedPaymentMethod === 'wallet' && currentWalletBalance < totalCharge) {
+        alert("Insufficient balance in your IRIS Wallet. Please recharge first under the Wallet core page!");
+        return;
+      }
+
+      if (selectedPaymentMethod === 'wallet') {
+        currentWalletBalance -= totalCharge;
+        document.getElementById('top-wallet-balance').innerText = '₹' + currentWalletBalance;
+        document.getElementById('qr-wallet-balance').innerText = '₹' + currentWalletBalance;
+      }
+
+      // Show success dialog
+      const orderId = '#ORD' + String(Math.floor(Math.random() * 800) + 100);
+      document.getElementById('success-order-id-label').innerText = `Order ${orderId} • Estimated preparation: 18 mins`;
+      document.getElementById('order-success-modal').style.display = 'flex';
+
+      // Clear the active cart and reset states block
+      userCart = {};
+      syncCartIndicators();
+      renderCartUI();
+      renderCatalog();
+    }
+
+    function closeSuccessModal(nextTab) {
+      document.getElementById('order-success-modal').style.display = 'none';
+      switchTab(nextTab);
+    }
+
+    // QR PAY FUNCTIONS
+    function fillPayAmount(val) {
+      const input = document.getElementById('qr-pay-amount');
+      input.value = parseInt(input.value || 0) + val;
+    }
+
+    function payViaQR() {
+      const val = parseInt(document.getElementById('qr-pay-amount').value || 0);
+      if (val <= 0) {
+        alert("Please specify a logical positive payment volume amount.");
+        return;
+      }
+      if (currentWalletBalance < val) {
+        alert("Insufficient funds in the IRIS secure wallet.");
+        return;
+      }
+      currentWalletBalance -= val;
+      document.getElementById('top-wallet-balance').innerText = '₹' + currentWalletBalance;
+      document.getElementById('qr-wallet-balance').innerText = '₹' + currentWalletBalance;
+      document.getElementById('qr-pay-amount').value = '';
+      alert(`Payment of ₹${val} successfully authenticated to the Canteen Kitchen Hub!`);
+      renderQRHistoryAndLedgers();
+    }
+
+    function renderQRHistoryAndLedgers() {
+      // 5 transactions
+      const data = [
+        { desc: "Masala Dosa + Tea", date: "Today 9:15 AM", val: -70, type: "Debit" },
+        { desc: "Wallet Recharge", date: "Yesterday", val: 500, type: "Credit" },
+        { desc: "Veg Burger + Juice", date: "Yesterday", val: -85, type: "Debit" },
+        { desc: "Paneer Roll", date: "07 Jun", val: -70, type: "Debit" }
+      ];
+
+      const hist = document.getElementById('qr-history-table');
+      hist.innerHTML = '';
+      data.forEach(it => {
+        const row = document.createElement('tr');
+        const color = it.val < 0 ? 'var(--color-red)' : 'var(--color-green)';
+        const prefix = it.val < 0 ? '-' : '+';
+        row.innerHTML = `
+          <td>
+            <strong>${it.desc}</strong>
+            <div style="font-size:10px; opacity:0.6;">${it.date}</div>
+          </td>
+          <td style="text-align:right; font-weight:bold; color:${color};">${prefix}₹${Math.abs(it.val)}</td>
+        `;
+        hist.appendChild(row);
+      });
+
+      const ledger = document.getElementById('wallet-ledger-rows');
+      if (ledger) {
+        ledger.innerHTML = '';
+        data.forEach(it => {
+          const row = document.createElement('tr');
+          const pill = it.val < 0 ? '<span class="status-pill status-cancelled">Debited</span>' : '<span class="status-pill status-delivered">Credited</span>';
+          const color = it.val < 0 ? 'var(--color-red)' : 'var(--color-green)';
+          row.innerHTML = `
+            <td>${it.date}</td>
+            <td>${it.desc}</td>
+            <td>${pill}</td>
+            <td style="text-align:right; font-weight:bold; color:${color};">${it.val < 0 ? '-' : '+'}₹${Math.abs(it.val)}</td>
+          `;
+          ledger.appendChild(row);
+        });
+      }
+    }
+
+    // FEEDBACK CLICKABLE STARS
+    function rateStars(container) {
+      const starsArr = Array.from(container.children);
+      starsArr.forEach((star, idx) => {
+        star.addEventListener('click', (e) => {
+          e.stopPropagation();
+          starsArr.forEach((s, subIdx) => {
+            if (subIdx <= idx) {
+              s.style.color = '#FBBF24';
+            } else {
+              s.style.color = 'rgba(255,255,255,0.25)';
+            }
+          });
+        });
+      });
+    }
+
+    // ADMIN TAB TERMINAL
+    function adminTabSwitch(elem, panelId) {
+      document.querySelectorAll('.admin-subtab').forEach(b => b.classList.remove('active'));
+      elem.classList.add('active');
+      document.querySelectorAll('.admin-sub-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    function toggleAddMenuForm() {
+      const container = document.getElementById('admin-add-item-form-container');
+      container.style.display = container.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function renderAdminMenuPanel() {
+      const rows = document.getElementById('admin-menu-rows');
+      rows.innerHTML = '';
+      currentMenu.forEach(it => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td style="font-weight:600;">${it.emoji} ${it.name}</td>
+          <td>${it.cat}</td>
+          <td class="orbitron">₹${it.price}</td>
+          <td><span class="status-pill status-delivered">In Service</span></td>
+          <td>
+            <button class="btn-ghost" style="font-size:10px; margin-right:4px;" onclick="alert('Menu item properties editor initialized.')">✏️ Edit</button>
+            <button class="btn-ghost" style="font-size:10px;" onclick="alert('Item toggle completed.')">Switch Tag</button>
+          </td>
+        `;
+        rows.appendChild(row);
+      });
+    }
+
+    function addMenuItemToRegistry() {
+      const name = document.getElementById('add-item-name').value;
+      const cat = document.getElementById('add-item-category').value;
+      const price = parseInt(document.getElementById('add-item-price').value || 0);
+      const emoji = document.getElementById('add-item-emoji').value || '🍱';
+
+      if (!name || price <= 0) {
+        alert("Please enter a valid descriptive menu name and positive numeric pricing standard.");
+        return;
+      }
+
+      currentMenu.push({
+        id: 'user-item-' + Date.now(),
+        name,
+        desc: "Custom kitchen dispatch authorized on real-time OS.",
+        price,
+        cat,
+        rating: 5.0,
+        emoji,
+        avail: true
+      });
+
+      // Clear form inputs
+      document.getElementById('add-item-name').value = '';
+      document.getElementById('add-item-price').value = '';
+      document.getElementById('add-item-emoji').value = '';
+      toggleAddMenuForm();
+
+      renderCatalog();
+      renderAdminMenuPanel();
+      alert("Custom item catalog status updated successfully on active server cache!");
+    }
+
+    function renderAdminLiveOrders() {
+      const rows = document.getElementById('admin-live-orders-rows');
+      const liveData = [
+        { id: "#ORD002", student: "Shreyanshi J. (JIET1234)", items: "Veg Burger x1, Orange Juice x1", status: "Preparing" },
+        { id: "#ORD006", student: "Rohan S. (JIET1238)", items: "Dal Rice x2, Chai x1", status: "Pending" }
+      ];
+
+      rows.innerHTML = '';
+      liveData.forEach(it => {
+        const r = document.createElement('tr');
+        const pillClass = it.status === 'Preparing' ? 'status-preparing' : 'status-pending';
+        r.innerHTML = `
+          <td class="orbitron" style="font-weight:bold;">${it.id}</td>
+          <td>${it.student}</td>
+          <td>${it.items}</td>
+          <td><span class="status-pill ${pillClass}">${it.status}</span></td>
+          <td>
+            <button class="btn-gradient" style="font-size:9.5px; padding:4px 8px; font-family:sans-serif;" onclick="alert('${it.id} marked as ready for dispatch!')">Mark Ready</button>
+          </td>
+        `;
+        rows.appendChild(r);
+      });
+    }
+
+    function toggleAddMoneyPanel() {
+      const container = document.getElementById('add-money-expanded');
+      container.style.display = container.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function fillRechargeAmount(val) {
+      document.getElementById('recharge-amount-input').value = val;
+    }
+
+    function addWalletFunds() {
+      const val = parseInt(document.getElementById('recharge-amount-input').value || 0);
+      if (val <= 0) {
+        alert("Please enter a valid positive recharge amount of funds.");
+        return;
+      }
+      currentWalletBalance += val;
+      document.getElementById('top-wallet-balance').innerText = '₹' + currentWalletBalance;
+      document.getElementById('qr-wallet-balance').innerText = '₹' + currentWalletBalance;
+      document.getElementById('recharge-amount-input').value = '';
+      toggleAddMoneyPanel();
+      alert(`IRIS core account successfully credited with ₹${val} via authorized institutional gateway.`);
+      renderQRHistoryAndLedgers();
+    }
+  </script>
+</body>
+</html>
